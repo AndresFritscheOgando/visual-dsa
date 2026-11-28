@@ -1,0 +1,42 @@
+[
+  {
+    "input": "4\ninsert acba\ninsert cc\ninsert cbba\nsearch bcab",
+    "expected": "0 9"
+  },
+  {
+    "input": "5\ninsert bb\nprefix a\ninsert ccac\nsearch a\nsearch bc",
+    "expected": "0 0 0 6"
+  },
+  {
+    "input": "14\nsearch cacc\ninsert aac\nsearch bab\ninsert cc\ninsert bac\nprefix b\nprefix ccb\ninsert aac\nprefix b\ninsert a\ninsert b\ninsert aaa\nsearch caa\nsearch a",
+    "expected": "0 0 1 0 1 0 1 9"
+  },
+  {
+    "input": "15\nprefix bb\nprefix bbca\ninsert c\nsearch bab\ninsert aa\ninsert bb\ninsert c\ninsert a\nprefix b\ninsert c\nsearch ba\nprefix a\ninsert cca\ninsert bc\nsearch aaaa",
+    "expected": "0 0 0 1 0 1 0 8"
+  },
+  {
+    "input": "8\ninsert abbc\nsearch c\nprefix cbaa\ninsert ab\nsearch bc\ninsert cc\ninsert ba\ninsert ba",
+    "expected": "0 0 0 8"
+  },
+  {
+    "input": "7\ninsert cca\ninsert aac\ninsert cc\ninsert cb\ninsert a\nprefix aabb\ninsert baab",
+    "expected": "0 11"
+  },
+  {
+    "input": "7\ninsert b\nprefix cb\ninsert a\ninsert ba\ninsert ab\nsearch cbbc\nprefix acb",
+    "expected": "0 0 0 4"
+  },
+  {
+    "input": "11\nsearch cbab\nprefix bcac\ninsert abcb\ninsert bba\nsearch acca\nsearch c\nsearch b\nsearch c\nprefix c\nprefix c\ninsert ccbb",
+    "expected": "0 0 0 0 0 0 0 0 11"
+  },
+  {
+    "input": "6\ninsert ba\ninsert ab\nprefix bab\ninsert b\ninsert c\ninsert c",
+    "expected": "0 5"
+  },
+  {
+    "input": "7\ninsert cbab\nprefix c\ninsert b\nsearch cbab\ninsert cabb\nprefix acbc\ninsert b",
+    "expected": "1 1 0 8"
+  }
+]

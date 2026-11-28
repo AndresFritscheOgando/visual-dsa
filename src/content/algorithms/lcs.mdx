@@ -1,0 +1,50 @@
+---
+slug: lcs
+description: Fill a dynamic programming table for the longest common subsequence cell by cell, with dependency arrows, then trace the answer back through the table.
+---
+
+## Intuition
+
+A **subsequence** keeps letters in order but may skip some: "BCBA" is a subsequence of "ABCBDAB". The longest common subsequence (LCS) of two strings is the longest one hidden in both.
+
+Trying every subsequence is exponential. Dynamic programming instead answers a smaller question for every pair of prefixes: *how long is the LCS of A's first i letters and B's first j letters?* Each answer is built from answers you already have.
+
+## How it works
+
+The table has one row per prefix of A and one column per prefix of B. Row 0 and column 0 are the empty prefix, so they're 0.
+
+For each cell (i, j), look at the last letters A[i] and B[j]:
+
+- **They match**: that letter can end the common subsequence. Take the diagonal cell (both prefixes one shorter) and add 1. <a data-seek="phase:1">See a match</a>.
+- **They differ**: at least one of them isn't used. Take the larger of the cell above (drop A's letter) and the cell to the left (drop B's letter).
+
+The arrows show which cells each value was read from. The table fills row by row, so every cell it needs is already there.
+
+**Trace back** from the bottom-right corner: on a match, the letter is part of the answer, step diagonally; otherwise step toward the larger neighbour (up on ties). The letters collect in the strip under the table. <a data-seek="end">Jump to the result</a>.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| All cases | O(n·m) | One cell per pair of prefixes, each filled in O(1). |
+| Space | O(n·m) | The full table, needed for the traceback. |
+
+If you only need the *length*, keep two rows: O(min(n, m)) space.
+
+## When to use it, and when not
+
+- **Use it:** Diffing text and files (`diff` is built on LCS), comparing DNA or protein sequences, plagiarism and change detection.
+- **Use it:** As the template for two-string DP: edit distance, shortest common supersequence and "delete to make strings equal" all use the same table shape.
+- **Skip it:** Contiguous matches: that's the longest common *substring*, where a mismatch resets the cell to 0.
+- **Skip it:** Very long inputs with few differences: Myers' diff algorithm is O((n + m)·d).
+
+## Pitfalls & interview tips
+
+- Off-by-one errors: the table is (n+1) × (m+1) and cell (i, j) compares A[i−1] with B[j−1] in 0-indexed code.
+- The LCS string is not unique; the tie-break in traceback decides which one you return.
+- Say the recurrence out loud before coding; interviewers grade the recurrence more than the loops.
+- Classic prompts: "Longest Common Subsequence", "Edit Distance", "Delete Operation for Two Strings".
+
+## Related
+
+[0/1 knapsack](/algorithms/knapsack/) fills the same kind of table with a different choice in each cell.

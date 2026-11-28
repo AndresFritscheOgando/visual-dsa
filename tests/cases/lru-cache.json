@@ -1,0 +1,50 @@
+[
+  {
+    "input": "3 9\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4",
+    "expected": "1 2 -1 3 4 4 3 2"
+  },
+  {
+    "input": "2 7\nput 1 10\nput 1 11\nget 1\nput 2 20\nput 3 30\nget 1\nget 2",
+    "expected": "11 -1 20 2 3"
+  },
+  {
+    "input": "4 8\nput 1 25\nput 3 85\nput 5 21\nput 4 27\nput 3 1\nput 2 22\nput 6 46\nget 2",
+    "expected": "22 2 6 3 4"
+  },
+  {
+    "input": "2 3\nget 2\nget 4\nput 6 10",
+    "expected": "-1 -1 6"
+  },
+  {
+    "input": "5 9\nput 3 20\nput 2 43\nput 6 42\nget 3\nget 4\nput 1 6\nget 1\nget 2\nget 5",
+    "expected": "20 -1 6 43 -1 2 1 3 6"
+  },
+  {
+    "input": "5 9\nput 6 71\nput 2 92\nget 1\nput 3 12\nget 4\nput 2 83\nget 2\nput 3 32\nget 5",
+    "expected": "-1 -1 83 -1 3 2 6"
+  },
+  {
+    "input": "5 3\nput 2 39\nput 6 76\nget 3",
+    "expected": "-1 6 2"
+  },
+  {
+    "input": "3 8\nput 2 2\nget 6\nput 1 64\nput 5 61\nget 1\nget 3\nget 6\nget 1",
+    "expected": "-1 64 -1 -1 64 1 5 2"
+  },
+  {
+    "input": "3 4\nput 2 60\nput 5 64\nget 1\nput 2 55",
+    "expected": "-1 2 5"
+  },
+  {
+    "input": "3 9\nput 2 44\nput 6 39\nget 5\nput 4 87\nput 1 90\nput 2 10\nput 4 50\nget 6\nput 3 45",
+    "expected": "-1 -1 3 4 2"
+  },
+  {
+    "input": "2 9\nget 6\nget 1\nget 6\nget 4\nput 1 27\nget 6\nget 5\nget 5\nput 5 12",
+    "expected": "-1 -1 -1 -1 -1 -1 -1 5 1"
+  },
+  {
+    "input": "3 6\nput 5 35\nget 2\nget 2\nget 2\nget 3\nput 6 18",
+    "expected": "-1 -1 -1 -1 6 5"
+  }
+]

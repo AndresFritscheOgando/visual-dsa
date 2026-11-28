@@ -1,0 +1,16 @@
+procedure heapSort(a)
+  for i ← ⌊n / 2⌋ − 1 downto 0 do
+    siftDown(a, i, n)              ▹ build max-heap  // @a:build
+  for end ← n − 1 downto 1 do
+    swap a[0], a[end]              ▹ max is final    // @a:extract
+    siftDown(a, 0, end)                              // @a:restore
+
+procedure siftDown(a, i, size)
+  loop
+    largest ← i; l ← 2i + 1; r ← 2i + 2
+    if l < size and a[l] > a[largest] then largest ← l   // @a:compare
+    if r < size and a[r] > a[largest] then largest ← r   // @a:compare
+    if largest = i then return                           // @a:settled
+    swap a[i], a[largest]; i ← largest                   // @a:swap
+
+heapSort(a); output a                                    // @a:end

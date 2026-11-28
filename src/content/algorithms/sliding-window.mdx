@@ -1,0 +1,46 @@
+---
+slug: sliding-window
+description: The sliding window pattern, shown on longest substring without repeating characters. A window grows right, jumps left past repeats, and remembers the best.
+---
+
+## Intuition
+
+**Sliding window** is a technique for questions about contiguous runs: substrings, subarrays, streaks. Instead of checking every start and end (O(n²) windows), keep one window [left, right] that is always valid, grow it on the right, and shrink it from the left only when it breaks the rule. Each element enters once and leaves at most once.
+
+The example problem here is **longest substring without repeating characters**: in "abcabcbb" the answer is "abc", length 3. The rule a window must keep is "no letter twice".
+
+## How it works
+
+- **Expand**: move right one character. If it hasn't been seen inside the window, the window just grows. <a data-seek="phase:0">Watch it grow</a>.
+- **Repeat**: if the new character was last seen at index k **inside** the window, the window now holds it twice. Every window that starts at or before k would too, so left jumps straight to k + 1. <a data-seek="phase:1">See the first jump</a>.
+- **Record**: store the character's latest index in the "last seen" map, then compare the window's length with the best so far. The best window keeps its green outline.
+
+The map turns "is it in the window?" into one lookup plus one comparison (last[c] ≥ left), instead of a scan. Entries that fall left of the window are stale and greyed out; they're simply ignored.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| All cases | O(n) | right moves n times; left only moves forward, so all its jumps add up to at most n. |
+| Space | O(alphabet) | One map entry per distinct character. |
+
+## When to use it, and when not
+
+Signals that a problem fits the pattern:
+
+- **Use it:** The answer is a **contiguous** subarray or substring (longest, shortest, count of).
+- **Use it:** Validity is monotonic: if a window breaks the rule, every bigger window containing it breaks it too, so shrinking from the left is safe.
+- **Use it:** The window's state updates cheaply when one element enters or leaves (a count, a sum, a map of frequencies).
+- **Skip it:** Non-contiguous picks (that's a subsequence: think DP).
+- **Skip it:** Sums with negative numbers, where growing a window can make it valid again: use prefix sums with a hash map instead.
+
+## Pitfalls & interview tips
+
+- Using `last[c] >= left`, not just "c in map": a character seen before the window doesn't count.
+- Jump left with `left = last[c] + 1`; never move it backwards (the `>= left` check guarantees this).
+- Fixed-size windows are the easy variant: add the new element, drop the one that left, done.
+- Other example problems for this pattern: **minimum window substring**, **longest repeating character replacement**, **maximum sum subarray of size k**, **fruit into baskets**.
+
+## Related
+
+[Fast & slow pointers](/algorithms/fast-slow-pointers/) is the other two-pointer pattern: two speeds on one path instead of two ends of a window. [KMP](/algorithms/kmp/) also scans text once without moving backwards. The "last seen" map is a [hash table](/algorithms/hash-table/).

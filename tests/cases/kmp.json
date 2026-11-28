@@ -1,0 +1,58 @@
+[
+  {
+    "input": "ABABDABACDABABCABAB\nABABCABAB",
+    "expected": "10"
+  },
+  {
+    "input": "AAAAAA\nAA",
+    "expected": "0 1 2 3 4"
+  },
+  {
+    "input": "ABC\nD",
+    "expected": "-1"
+  },
+  {
+    "input": "AB\nABC",
+    "expected": "-1"
+  },
+  {
+    "input": "AABBAAABBBBBAABBBABAAAA\nBAA",
+    "expected": "3 11 18"
+  },
+  {
+    "input": "BBBAAABBA\nB",
+    "expected": "0 1 2 6 7"
+  },
+  {
+    "input": "BBABABBA\nABAAA",
+    "expected": "-1"
+  },
+  {
+    "input": "ABAAABBBBAAABA\nBAAB",
+    "expected": "-1"
+  },
+  {
+    "input": "ABBBAAAABBBAABAABBBBABABAABABAAABBB\nAABAB",
+    "expected": "24"
+  },
+  {
+    "input": "BAABABABBAAABAABB\nBABAB",
+    "expected": "3"
+  },
+  {
+    "input": "BABABBBAABBBBBABBAA\nABA",
+    "expected": "1"
+  },
+  {
+    "input": "ABAABABBBBBBABB\nBBAAB",
+    "expected": "-1"
+  },
+  {
+    "input": "BABABBBABBBAAB\nABBA",
+    "expected": "-1"
+  },
+  {
+    "input": "BAABBBABAAABBBBABBBBAAAABABABBABABAAABBB\nBBBB",
+    "expected": "11 16"
+  }
+]

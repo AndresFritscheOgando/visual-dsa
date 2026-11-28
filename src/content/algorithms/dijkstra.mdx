@@ -1,0 +1,41 @@
+---
+slug: dijkstra
+description: Watch Dijkstra's algorithm settle the closest node first and relax weighted edges with a priority queue. Shortest paths on a city road map, step by step.
+---
+
+## Intuition
+
+Pour water into a network of pipes with different lengths at the start node. The water reaches nearby junctions first; each junction it reaches is reached by the shortest route possible. Dijkstra simulates that flood: always **settle the closest unsettled node**, then see if going through it shortens the route to its neighbours.
+
+## How it works
+
+1. `dist[start] = 0`, everything else ∞. Put the start in a **priority queue**. <a data-seek="step:0">Start here</a>.
+2. **Pop** the node with the smallest tentative distance. Its distance is now final (no negative edges can undercut it).
+3. **Relax** each edge `u → v` with weight `w`: if `dist[u] + w < dist[v]`, update `dist[v]`, set its parent to `u` and push it.
+4. Stop when the goal is popped, then trace parent links back.
+
+The default view runs on the **City roads** graph with weights on every edge and the current best distance under each node. Switch to **Grid maze** to compare its flood with BFS.
+
+## Complexity, and why
+
+| | | |
+|---|---|---|
+| Time | O((V + E) log V) | Each push/pop on a binary heap is O(log V). |
+| Space | O(V) | Distances, parents and the queue. |
+
+## When to use it, and when not
+
+- **Use it:** Shortest paths with **non-negative** weights: road maps, network routing, game maps with terrain costs.
+- **Skip it:** Negative edge weights — use Bellman–Ford.
+- **Skip it:** Unweighted graphs — BFS is simpler and faster.
+- **Skip it:** One target with a good distance estimate — [A*](/algorithms/a-star/) usually explores far less.
+
+## Pitfalls & interview tips
+
+- Most heaps can't "decrease key": push a new entry and **skip stale entries** when popped (`d > dist[u]`).
+- Don't stop when the goal is *pushed* — only when it's *popped*.
+- Settled nodes never change; that's the greedy invariant that negative edges would break.
+
+## Related
+
+Dijkstra uses a [heap](/algorithms/heap-sort/) as its priority queue. It's [BFS](/algorithms/bfs/) generalized to weights, and [A*](/algorithms/a-star/) with h = 0.

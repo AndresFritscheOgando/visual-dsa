@@ -1,0 +1,16 @@
+---
+import { ALGORITHMS, getModule } from "../../algorithms/registry";
+import Base from "../../layouts/Base.astro";
+import { codeFor } from "../../lib/codeFiles";
+import Player from "../../player/Player";
+
+export function getStaticPaths() {
+  return ALGORITHMS.map((m) => ({ params: { slug: m.meta.slug } }));
+}
+const { slug } = Astro.params;
+const meta = getModule(slug!)!.meta;
+---
+
+<Base title={meta.title} description={meta.summary} bare>
+  <Player client:only="react" slug={meta.slug} code={codeFor(meta.slug)} embed />
+</Base>

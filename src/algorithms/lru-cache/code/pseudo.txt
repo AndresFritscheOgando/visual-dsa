@@ -1,0 +1,31 @@
+▹ map: key → node;  list: doubly linked, most recent at head, least recent at tail
+cache ← (capacity, empty map, head ← null, tail ← null)    // @a:init
+
+function get(key)
+  node ← map[key]                    ▹ O(1), no list walk  // @a:lookup
+  if node = null then return −1                            // @a:miss
+  if node ≠ head then moveToFront(node)                    // @a:hit
+  return node.value
+
+function put(key, value)
+  node ← map[key]                                          // @a:lookup
+  if node ≠ null then
+    node.value ← value                                     // @a:update
+    if node ≠ head then moveToFront(node)
+    return
+  if size(map) = capacity then
+    lru ← tail; unlink(lru); remove lru.key from map       // @a:evict
+  node ← new Node(key, value); map[key] ← node             // @a:insert
+  pushFront(node)
+
+function moveToFront(node)
+  unlink(node); pushFront(node)
+
+function unlink(node)               ▹ O(1) because node knows its prev
+  if node.prev ≠ null then node.prev.next ← node.next else head ← node.next  // @a:unlink
+  if node.next ≠ null then node.next.prev ← node.prev else tail ← node.prev  // @a:unlink
+
+function pushFront(node)
+  node.prev ← null; node.next ← head                       // @a:to-head
+  if head ≠ null then head.prev ← node                     // @a:to-head
+  head ← node; if tail = null then tail ← node             // @a:to-head

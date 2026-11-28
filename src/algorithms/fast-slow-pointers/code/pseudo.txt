@@ -1,0 +1,10 @@
+function cycleStart(head)        ▹ Floyd: returns the node where the cycle begins, or null
+  slow ← head; fast ← head                                 // @a:init
+  loop
+    if fast = null or fast.next = null then return null    // @a:no-cycle
+    slow ← slow.next; fast ← fast.next.next                // @a:move
+    if slow = fast then break      ▹ fast lapped slow      // @a:meet
+  slow ← head                      ▹ fast stays at the meeting point // @a:reset
+  while slow ≠ fast do
+    slow ← slow.next; fast ← fast.next                     // @a:walk
+  return slow                      ▹ the cycle's entry     // @a:entry,result

@@ -1,0 +1,48 @@
+---
+slug: linked-list
+description: A singly linked list with append, prepend, insert, delete, find and in-place reversal, showing every walk and the exact order links get re-pointed.
+---
+
+## Intuition
+
+An array keeps elements side by side, so position i is one calculation away, but inserting in the middle shifts everything after it. A **linked list** gives up the side-by-side layout: each node holds a value and a pointer to the next node, and the list only remembers the **head**.
+
+That trade is the whole story: inserting or deleting next to a node you're holding is a couple of pointer writes, but *getting* to position i means walking i links.
+
+## How it works
+
+- **Append**: walk to the node whose next is null, then point it at the new node. (Keeping a tail pointer makes this O(1).)
+- **Prepend**: point the new node at the current head, then move head. No walking.
+- **Insert at i**: walk to node i − 1. Then the order matters: first `new.next = prev.next`, then `prev.next = new`. Doing it the other way round drops the rest of the list. <a data-seek="phase:4">See the two writes</a>.
+- **Delete**: walk with two pointers, prev and curr. When curr holds the value, `prev.next = curr.next` skips it (or move head if it's the first node).
+- **Reverse in place**: three pointers. Save `next = curr.next`, flip `curr.next = prev`, then move prev and curr one step. <a data-seek="phase:7">Watch the links flip one at a time</a>.
+
+The arrow heads slide from the old target to the new one, so you can scrub back and forth over any re-pointing.
+
+## Complexity, and why
+
+| Operation | Time | Why |
+|---|---|---|
+| Access / search | O(n) | Only the head is known; everything else is a walk. |
+| Insert / delete at a known node | O(1) | A couple of pointer writes, no shifting. |
+| Prepend | O(1) | No walk needed. |
+| Reverse | O(n) time, O(1) space | One pass, three pointers. |
+| Space | O(n) | One node (value + pointer) per element. |
+
+## When to use it, and when not
+
+- **Use it:** Frequent inserts and removals in the middle when you already hold the node: LRU caches, free lists, adjacency lists, undo stacks.
+- **Use it:** Queues and stacks that must never pause to resize.
+- **Skip it:** Random access or binary search: arrays win.
+- **Skip it:** Hot loops over many small values: arrays are far more cache-friendly, which usually beats the asymptotics.
+
+## Pitfalls & interview tips
+
+- Draw it. Most bugs are a lost reference: save `next` before you overwrite it.
+- A **dummy (sentinel) head** removes the "is this the first node?" special case from insert and delete.
+- Check the edge cases out loud: empty list, one node, operating on the head, operating on the tail.
+- Classic prompts: "Reverse Linked List", "Merge Two Sorted Lists", "Remove Nth Node From End" (two pointers n apart), "Linked List Cycle".
+
+## Related
+
+[Fast & slow pointers](/algorithms/fast-slow-pointers/) finds cycles and midpoints in a list. The [LRU cache](/algorithms/lru-cache/) pairs a doubly linked list with a hash map.

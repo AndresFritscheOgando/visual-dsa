@@ -1,0 +1,43 @@
+---
+slug: insertion-sort
+description: See insertion sort pick up each value and slide it into place inside a growing sorted prefix. How you sort a hand of playing cards, animated in 3D.
+---
+
+## Intuition
+
+This is how most people sort a hand of cards. You keep the cards on the left sorted. Pick up the next card, slide it left past every bigger card, and drop it into the gap. The sorted part grows by one card each time.
+
+## How it works
+
+1. **Pick up** the key `a[i]` — it lifts out of the row. <a data-seek="step:1">Watch the first key</a>.
+2. **Compare** it with the sorted values to its left, right to left.
+3. Every value bigger than the key **shifts one place right**, opening a gap.
+4. When you meet a value ≤ key (or the start of the array), **drop the key** into the gap.
+
+Each insertion is one chapter. Use **Step over** (`Shift+→`) to insert a whole key at once.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| Best | O(n) | Sorted input: each key compares once and stays put. |
+| Average | O(n²) | Each key shifts past about half of the sorted prefix. |
+| Worst | O(n²) | Reversed input: every key slides all the way left. |
+| Space | O(1) | In place. |
+
+## When to use it, and when not
+
+- **Use it:** Small arrays: real-world sorts (Timsort, introsort) switch to insertion sort below ~16–32 elements.
+- **Use it:** Nearly-sorted data and **online** sorting (values arriving one at a time).
+- **Skip it:** Large random arrays — use merge sort, quicksort or heap sort.
+
+## Pitfalls & interview tips
+
+- It does **shifts** (one write each), not swaps — about half the memory traffic of bubble sort.
+- It's stable because the loop stops at `a[j] ≤ key`; using `<` instead of `>` breaks stability.
+- Running time is O(n + inversions): mention this when asked about nearly-sorted data.
+- Binary search can find the insertion point in O(log n) comparisons, but shifting still costs O(n).
+
+## Related
+
+Merge sort fixes insertion sort's quadratic behaviour by sorting halves first — [see merge sort](/algorithms/merge-sort/). Race them: [insertion vs merge](/compare/?kind=sorting&lanes=insertion-sort,merge-sort).

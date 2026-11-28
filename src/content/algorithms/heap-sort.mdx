@@ -1,0 +1,46 @@
+---
+slug: heap-sort
+description: See heap sort build a max-heap and repeatedly extract the maximum, with the binary tree view and the array animating in sync.
+---
+
+## Intuition
+
+A **max-heap** is a tree where every parent is at least as large as its children — so the largest value always sits at the root. Heap sort is just: build a heap, take the root (the max) and put it at the end, repair the heap, repeat.
+
+The trick is that the heap lives **inside the array**: the children of index `i` are `2i + 1` and `2i + 2`. The tree above the bars in the visualization is the same data, drawn as a tree.
+
+## How it works
+
+1. **Build the heap** bottom-up: for every internal node from the last one up to the root, *sift it down* until it's larger than its children. <a data-seek="phase:0">Jump to heap building</a>.
+2. **Extract**: swap the root (maximum) with the last element of the heap. That value is now final.
+3. The heap shrinks by one; **sift the new root down** to restore the heap property.
+4. Repeat until the heap is empty.
+
+Watch both views at once: a swap in the tree is a swap between two bars.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| Best | O(n log n) | n extractions, each sifting down up to log n levels. |
+| Average | O(n log n) | |
+| Worst | O(n log n) | Guaranteed, regardless of input. |
+| Space | O(1) | In place — the heap is the array. |
+
+Building the heap bottom-up is O(n), not O(n log n): most nodes are near the bottom and sift only a little.
+
+## When to use it, and when not
+
+- **Use it:** Guaranteed O(n log n) with O(1) extra memory (introsort falls back to it).
+- **Use it:** The heap itself is the go-to **priority queue** — Dijkstra uses one.
+- **Skip it:** It's **unstable** and has poor cache locality, so it's usually slower than quicksort in practice.
+
+## Pitfalls & interview tips
+
+- Off-by-one in the child formulas is the classic bug (0-based: `2i+1`, `2i+2`; parent `(i−1)/2`).
+- Pass the current heap **size** to sift-down — not the array length — or you'll pull sorted values back in.
+- "Top k elements" questions: a size-k heap gives O(n log k).
+
+## Related
+
+The heap powers [Dijkstra's algorithm](/algorithms/dijkstra/). Compare heap trees with search trees in the [BST](/algorithms/bst/) page.

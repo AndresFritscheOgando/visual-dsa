@@ -1,0 +1,10 @@
+procedure bubbleSort(a)
+  for pass ← 0 to n − 2 do                       // @a:pass
+    swapped ← false
+    for j ← 0 to n − 2 − pass do
+      if a[j] > a[j + 1] then                    // @a:compare
+        swap a[j], a[j + 1]; swapped ← true      // @a:swap
+    if not swapped then break                    // @a:early
+    ▹ a[n − 1 − pass] is now final               // @a:settle
+
+bubbleSort(a); output a                          // @a:end

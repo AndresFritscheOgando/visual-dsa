@@ -1,0 +1,15 @@
+function knapsack(items, W)          ▹ items[k] = (weight, value), k = 1..n
+  dp ← (n+1) × (W+1) table; row 0 is all 0               // @a:base
+  for k ← 1 to n do
+    (w, v) ← items[k]
+    for c ← 0 to W do
+      if w > c then
+        dp[k][c] ← dp[k−1][c]          ▹ doesn't fit: skip  // @a:no-fit
+      else
+        dp[k][c] ← max(dp[k−1][c], v + dp[k−1][c−w])     // @a:choose
+  ▹ walk back up: a value that changed means item k was taken
+  c ← W; taken ← []
+  for k ← n down to 1 do
+    if dp[k][c] ≠ dp[k−1][c] then                        // @a:traceback
+      taken.prepend(k); c ← c − items[k].weight          // @a:traceback
+  return dp[n][W], taken                                 // @a:result

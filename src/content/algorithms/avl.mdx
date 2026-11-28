@@ -1,0 +1,44 @@
+---
+slug: avl
+description: Watch AVL trees rebalance with left, right, left-right and right-left rotations, with heights and balance factors updating live after every insert.
+---
+
+## Intuition
+
+A plain BST can become a long, slow line. An AVL tree refuses: after every insert it checks each node on the way back up, and if one side has become **two levels taller** than the other, it **rotates** — a small local re-hanging of three nodes that restores balance without breaking the BST ordering.
+
+## How it works
+
+1. Insert like a normal BST. <a data-seek="phase:0">Start here</a>.
+2. On the way back up, update each node's **height** and **balance factor** (left height − right height), shown under every node.
+3. If the balance is **+2 or −2**, rotate. There are four cases:
+   - **Left-Left** → one right rotation.
+   - **Right-Right** → one left rotation.
+   - **Left-Right** → rotate the child left, then the node right.
+   - **Right-Left** → rotate the child right, then the node left.
+
+The default sequence `30, 20, 10, 40, 50, 25, 5, 7` triggers all four cases. Step slowly through a rotation and watch the nodes swing into their new positions.
+
+## Complexity, and why
+
+| | | |
+|---|---|---|
+| Search / Insert / Delete | O(log n) | Height is kept below ≈ 1.44 · log₂ n. |
+| Rotation | O(1) | Only a few pointers change. |
+| Space | O(n) | Plus one height per node. |
+
+## When to use it, and when not
+
+- **Use it:** Lookup-heavy ordered sets and maps — AVL trees are more strictly balanced than red-black trees.
+- **Skip it:** Write-heavy workloads — red-black trees do fewer rotations on average.
+- **Skip it:** On-disk data — B-trees fit disk pages far better.
+
+## Pitfalls & interview tips
+
+- Update heights **bottom-up**: the lower node of a rotation first, then the new subtree root.
+- Distinguish the double-rotation cases by comparing the inserted key with the child's key.
+- Be ready to explain a rotation by drawing three nodes and their three subtrees — practice it on this page.
+
+## Related
+
+Start from the plain [BST](/algorithms/bst/) to see the problem AVL solves (try its **Sorted inserts** preset, then the **Ascending** preset here).

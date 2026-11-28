@@ -1,0 +1,44 @@
+---
+slug: lru-cache
+description: An LRU cache from a hash map and a doubly linked list. Hits move a node to the head, a full cache evicts the tail, and every operation stays O(1).
+---
+
+## Intuition
+
+A cache keeps a few recent answers so you don't recompute them. When it's full, something has to go. **Least recently used** (LRU) evicts whatever hasn't been touched for the longest time, betting that recent things will be needed again soon.
+
+You need two things at once, both in O(1): find any key instantly, and know which key is the oldest. A **hash map** does the first. A **doubly linked list** ordered by recency does the second: most recent at the head, least recent at the tail. The map's entries point straight at the list nodes, which is the column of arrows on the left.
+
+## How it works
+
+- **get(key)**: look the key up in the map. Miss: return −1. Hit: the map hands you the node; **unlink** it from where it is and **relink** it at the head. <a data-seek="phase:2">See a hit move to the head</a>.
+- **put(key, value)**: if the key exists, update the value and move it to the head. Otherwise, if the cache is full, **evict the tail** node and delete its map entry; then create a node at the head and add it to the map. <a data-seek="phase:5">See an eviction</a>.
+
+Why a *doubly* linked list: to unlink a node in O(1) you must re-point its predecessor, and only a prev pointer gets you there without walking from the head. Why a *tail* pointer: so the eviction victim is one step away.
+
+## Complexity, and why
+
+| Operation | Time | Why |
+|---|---|---|
+| get | O(1) | One map lookup; unlink and relink are a constant number of pointer writes. |
+| put | O(1) | Same, plus possibly one O(1) eviction. |
+| Space | O(capacity) | One node and one map entry per cached key. |
+
+## When to use it, and when not
+
+- **Use it:** Caching where recent use predicts future use: web and database page caches, memoising expensive calls, image and API response caches.
+- **Use it:** Any "move to front on access, evict the oldest" requirement.
+- **Skip it:** Access patterns that scan more data than fits (one big sequential scan flushes everything): LFU, ARC or 2Q handle those better.
+- **Skip it:** When approximate recency is enough at huge scale: CLOCK or sampled LRU are cheaper (Redis samples keys).
+
+## Pitfalls & interview tips
+
+- Two **sentinel nodes** (dummy head and tail) remove every null check from unlink and insert. The visual uses plain head/tail pointers so each null is visible.
+- Remember to delete the evicted key from the map, not just from the list, or the map grows forever.
+- A put on an existing key counts as a use: move it to the head.
+- In Python, `OrderedDict` with `move_to_end` / `popitem(last=False)` is a built-in LRU; Java's `LinkedHashMap` with access order is too. Interviewers usually want the hand-built version first.
+- Classic prompts: "LRU Cache", "LFU Cache" (adds frequency buckets), "Design Browser History".
+
+## Related
+
+Built from a [hash table](/algorithms/hash-table/) and a [linked list](/algorithms/linked-list/).

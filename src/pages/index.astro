@@ -1,0 +1,154 @@
+---
+import {
+  ArrowRightIcon,
+  BookOpenTextIcon,
+  ClockCounterClockwiseIcon,
+  CodeIcon,
+  SlidersHorizontalIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import { ALGORITHMS } from "../algorithms/registry";
+import type { Family } from "../engine/module";
+import Hero from "../home/Hero";
+import { t } from "../i18n/en";
+import Base from "../layouts/Base.astro";
+
+/** One tile per family, each with a poster algorithm from that family. */
+const families: { id: Family; blurb: string; poster: string }[] = [
+  {
+    id: "sorting",
+    blurb: "Bars that compare, swap, split into layers and merge back up.",
+    poster: "quick-sort",
+  },
+  {
+    id: "searching",
+    blurb: "Halve the search space every step and watch the window collapse.",
+    poster: "binary-search",
+  },
+  {
+    id: "pathfinding",
+    blurb: "Mazes and road maps flooded by BFS, DFS, Dijkstra and A*.",
+    poster: "a-star",
+  },
+  {
+    id: "trees",
+    blurb: "Values travel down trees; rotations swing nodes back into balance.",
+    poster: "avl",
+  },
+  {
+    id: "graphs",
+    blurb: "Arrows point the way: peel off nodes with no prerequisites left.",
+    poster: "topological-sort",
+  },
+  {
+    id: "dp",
+    blurb: "Tables fill cell by cell, every answer built from the ones it reads.",
+    poster: "lcs",
+  },
+  {
+    id: "lists",
+    blurb: "Nodes and pointers: watch every link get re-pointed in order.",
+    poster: "linked-list",
+  },
+  {
+    id: "hashing",
+    blurb: "Keys hash to buckets, chains grow, and the table doubles when full.",
+    poster: "hash-table",
+  },
+  {
+    id: "strings",
+    blurb: "A pattern slides along the text and jumps instead of starting over.",
+    poster: "kmp",
+  },
+  {
+    id: "patterns",
+    blurb: "Interview techniques, each shown on one example problem.",
+    poster: "sliding-window",
+  },
+];
+const inFamily = (f: Family) => ALGORITHMS.filter((m) => m.meta.family === f);
+
+const features = [
+  {
+    icon: ClockCounterClockwiseIcon,
+    title: "Scrub time in both directions",
+    body: "Every run is precomputed, so you can step back, skip a whole phase or replay the moment that confused you.",
+  },
+  {
+    icon: CodeIcon,
+    title: "Code that follows along",
+    body: "The highlighted line moves with the animation in five languages, and every snippet is tested in CI.",
+  },
+  {
+    icon: SlidersHorizontalIcon,
+    title: "Your input, your rules",
+    body: "Type your own arrays, paint maze walls, pick pivots and heuristics, then share a link to that exact run.",
+  },
+  {
+    icon: BookOpenTextIcon,
+    title: "Explanations that go deeper",
+    body: "Plain-language intuition, complexity with the why, pitfalls and interview tips for every algorithm.",
+  },
+];
+---
+
+<Base title={t.siteName} description="Learn data structures and algorithms by watching them think: cinematic, interactive 3D visualizations with synced code in five languages.">
+  <section class="hero">
+    <div class="hero-canvas" aria-hidden="true">
+      <Hero client:only="react" />
+    </div>
+    <div class="hero-copy">
+      <h1>See algorithms <em>think</em>.</h1>
+      <p class="lede">
+        Pause, rewind and step through 3D animations while the matching line of code lights up in five
+        languages.
+      </p>
+      <div class="cta">
+        <a class="button primary" href="/algorithms/">Browse {ALGORITHMS.length} algorithms</a>
+        <a class="button" href="/compare/">
+          Race algorithms
+          <ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="families" aria-labelledby="families-title">
+    <h2 id="families-title">Start with a family</h2>
+    <div class="family-grid">
+      {
+        families.map((f) => (
+          <a class="family" href={`/algorithms/?family=${f.id}`}>
+            <img
+              src={`/thumbs/${f.poster}.jpg`}
+              alt=""
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="family-body">
+              <h3>{t.catalog.families[f.id]}</h3>
+              <p>{f.blurb}</p>
+              <p class="family-list">{inFamily(f.id).map((m) => m.meta.title).join(", ")}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="features" aria-labelledby="features-title">
+    <h2 id="features-title">Built for understanding, not just watching</h2>
+    <ul>
+      {
+        features.map((f) => (
+          <li>
+            <f.icon size={22} weight="duotone" aria-hidden="true" />
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

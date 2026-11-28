@@ -1,0 +1,15 @@
+---
+import ComparePlayer from "../compare/ComparePlayer";
+import { t } from "../i18n/en";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title={t.compare.title} description="Race sorting and pathfinding algorithms side by side on the same input with a shared operation clock, and see why O(n log n) beats O(n²).">
+  <section class="page-head">
+    <h1>{t.compare.title}</h1>
+    <p class="lede">{t.compare.subtitle}</p>
+  </section>
+  <div class="compare-host">
+    <ComparePlayer client:only="react" />
+  </div>
+</Base>

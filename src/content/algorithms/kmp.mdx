@@ -1,0 +1,47 @@
+---
+slug: kmp
+description: KMP finds a pattern in text in linear time. Watch the failure table get built, then see the pattern jump ahead on a mismatch instead of starting over.
+---
+
+## Intuition
+
+The naive search lines the pattern up at every position and compares from scratch. After matching "ABAB" and failing on the next letter it slides by one and re-reads text it has already seen.
+
+Knuth–Morris–Pratt never re-reads the text. When a mismatch happens after j matched characters, those j characters are known: they're the start of the pattern. If the pattern's first few letters also appear at the end of that matched part, the pattern can slide straight to that overlap and keep the characters that already match.
+
+## How it works
+
+**1. Build the failure table** (lps, for "longest proper prefix that is also a suffix"). lps[i] is the length of the longest proper prefix of pattern[0..i] that is also a suffix of it. For "ABABC", lps[3] = 2 because "AB" both starts and ends "ABAB". It's built by matching the pattern against itself; a mismatch falls back to the next shorter border, lps[len − 1]. <a data-seek="phase:0">Watch the table fill</a>.
+
+**2. Scan the text** with i (text) and j (pattern):
+
+- Characters match: advance both. When j reaches the pattern's length, record a match and set j = lps[j − 1] to look for overlapping matches.
+- Mismatch with j > 0: set j = lps[j − 1]. The pattern **jumps**, i stays put. The caption says how many comparisons this saves over the naive restart.
+- Mismatch with j = 0: nothing is matched, so move i on.
+
+i never moves backwards, which is the whole trick. <a data-seek="phase:1">See the first jump</a>.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| All cases | O(n + m) | i only increases (n steps); j can only fall back as far as it has risen, so fallbacks are paid for by earlier matches. The table costs O(m) by the same argument. |
+| Space | O(m) | The failure table. |
+
+## When to use it, and when not
+
+- **Use it:** Guaranteed linear-time search, streaming text you can't rewind, repetitive patterns where the naive search degrades to O(n·m).
+- **Use it:** The failure table on its own answers "shortest period of a string" and "longest prefix that is also a suffix".
+- **Skip it:** Everyday searching: built-in `indexOf` / `find` use tuned algorithms (Two-Way, Boyer–Moore–Horspool) that are faster in practice.
+- **Skip it:** Many patterns at once: use Aho–Corasick (KMP generalised to a trie). For hashing-based matching see Rabin–Karp.
+
+## Pitfalls & interview tips
+
+- lps[i] counts *proper* prefixes: the whole string doesn't count, so lps[0] = 0.
+- In the table builder, a mismatch with len > 0 must **not** advance i; it retries with the shorter border.
+- After a full match, continue with j = lps[m − 1], not 0, or overlapping matches like "AA" in "AAAA" are missed.
+- Classic prompts: "Find the Index of the First Occurrence in a String", "Repeated Substring Pattern", "Shortest Palindrome" (KMP on s + "#" + reverse(s)).
+
+## Related
+
+[Sliding window](/algorithms/sliding-window/) is another single-pass scan where a pointer never moves backwards.

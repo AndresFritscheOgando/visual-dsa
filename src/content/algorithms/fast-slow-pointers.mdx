@@ -1,0 +1,47 @@
+---
+slug: fast-slow-pointers
+description: The fast and slow pointers pattern, shown on Floyd's cycle detection. Two pointers race through a list until they meet, then a second walk finds where the loop starts.
+---
+
+## Intuition
+
+**Fast & slow pointers** (the "tortoise and hare") is a technique for anything you walk step by step: move one pointer one step at a time and another two steps at a time, and the *gap* between them tells you something about the shape of the path.
+
+The example problem here: **does a linked list loop back on itself, and if so, where does the loop start?** Remembering every visited node in a set works but costs O(n) memory. Two pointers do it in O(1).
+
+## How it works
+
+**Race to meet.** Both start at head. Each round, slow moves one node and fast moves two. If the list ends, fast reaches null first: no cycle. If there's a loop, both end up inside it, and fast gains exactly one node per round, so it can't jump over slow: they meet. <a data-seek="phase:0">Watch the race</a>.
+
+**Find the cycle start.** Put slow back at head and leave fast at the meeting point. Move both **one** step at a time; where they meet again is the entry. <a data-seek="phase:1">See the second walk</a>.
+
+Why it works: say the tail before the loop has length a, and they met b steps into a loop of length L. Slow walked a + b; fast walked twice that, 2(a + b), which is a + b plus a whole number of laps. So a + b is a multiple of L, which means walking a more steps from the meeting point lands exactly on the entry. And a is exactly the distance from head to the entry.
+
+The list is drawn as a "rho" (ρ): a straight tail into a loop. Set **Cycle entry** to *No cycle* to see fast fall off the end.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| All cases | O(n) | Once slow enters the loop, fast catches it within one lap; the second walk is at most n steps. |
+| Space | O(1) | Two pointers, no visited set. |
+
+## When to use it, and when not
+
+Signals that a problem fits the pattern:
+
+- **Use it:** You walk a sequence with a single "next" step (a linked list, a function x → f(x), array values used as indices) and need to detect a loop.
+- **Use it:** You need a position defined by a ratio: the middle (fast at 2×), or the k-th from the end (a gap of k).
+- **Use it:** Memory must be O(1); otherwise a hash set of visited nodes is simpler.
+- **Skip it:** General graphs with branching: use DFS with colours for cycle detection.
+
+## Pitfalls & interview tips
+
+- Check `fast` **and** `fast.next` before stepping two, or you'll dereference null.
+- Compare node identity, not values: two different nodes can hold the same value.
+- For the middle of an even-length list, decide (and say) whether you want the first or second middle; start fast at head or head.next accordingly.
+- Other example problems for this pattern: **middle of the linked list**, **happy number** (a cycle in the digit-square sequence), **find the duplicate number** (array values as next pointers), **palindrome linked list**.
+
+## Related
+
+[Linked list](/algorithms/linked-list/) covers the pointer basics this builds on. [Sliding window](/algorithms/sliding-window/) is the other two-pointer pattern.

@@ -1,0 +1,42 @@
+---
+slug: bfs
+description: Watch breadth-first search flood a maze in rings of equal distance with a queue. The algorithm behind shortest paths in unweighted graphs.
+---
+
+## Intuition
+
+Drop a stone into a pond: the ripple reaches everything at distance 1, then distance 2, then 3. BFS explores a graph the same way. Because it reaches every node through the fewest possible edges, the first time it touches the goal it has found a **shortest path**.
+
+## How it works
+
+1. Put the start in a **queue** with distance 0. <a data-seek="step:0">Start here</a>.
+2. **Dequeue** the oldest node `u` (the glowing one).
+3. For each neighbour not seen yet: record `dist = dist[u] + 1`, remember `u` as its **parent**, and **enqueue** it (teal frontier).
+4. Repeat until you dequeue the goal — then follow parent links back to draw the path.
+
+Each chapter on the timeline is one ring of equal distance. Jump with `]` and watch the frontier expand ring by ring. Switch **Run on → Graph** to see the same algorithm on a network.
+
+## Complexity, and why
+
+| | | |
+|---|---|---|
+| Time | O(V + E) | Every node is enqueued once; every edge is checked once (twice if undirected). |
+| Space | O(V) | The queue and the distance/parent arrays. |
+
+## When to use it, and when not
+
+- **Use it:** Shortest path when every edge costs the same (mazes, social "degrees of separation", word ladders).
+- **Use it:** Level-order traversal, connected components, bipartite checks.
+- **Skip it:** Weighted edges — use [Dijkstra](/algorithms/dijkstra/).
+- **Skip it:** A good distance estimate to the goal exists — [A*](/algorithms/a-star/) explores far less.
+
+## Pitfalls & interview tips
+
+- Mark a node as seen **when you enqueue it**, not when you dequeue it — otherwise it can be enqueued many times.
+- Use a real queue (deque); `list.pop(0)` in Python is O(n).
+- Multi-source BFS (enqueue several starts at distance 0) solves "nearest X from every cell" in one pass.
+- On grids, define neighbour order and bounds checks carefully — most bugs live there.
+
+## Related
+
+[DFS](/algorithms/dfs/) uses a stack instead of a queue and dives instead of spreading. [Race BFS, DFS, Dijkstra and A*](/compare/?kind=pathfinding) on the same maze.

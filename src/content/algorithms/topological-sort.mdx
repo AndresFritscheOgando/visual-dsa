@@ -1,0 +1,45 @@
+---
+slug: topological-sort
+description: Kahn's algorithm orders tasks so every prerequisite comes first, watching in-degrees drop to zero, and shows exactly why a cycle makes ordering impossible.
+---
+
+## Intuition
+
+You have tasks with prerequisites: you can't take Algorithms before Data Structures, and you can't build the API before auth. Draw an arrow from each prerequisite to whatever needs it. A **topological order** lists every node so that all arrows point forward.
+
+Kahn's algorithm is the obvious human strategy made precise: start with anything that has no prerequisites, do it, cross out its arrows, and repeat with whatever just became free.
+
+## How it works
+
+1. **Count in-degrees.** For every arrow u → v, add one to v's count of unmet prerequisites. The small badges show these counts. <a data-seek="phase:0">Watch the counting</a>.
+2. **Queue the free nodes.** Every node with in-degree 0 can go first; put them in a queue.
+3. **Process the queue.** Dequeue a node and append it to the order. For each arrow leaving it, decrement the target's in-degree; when a target hits 0 it joins the queue. <a data-seek="phase:1">See the first node processed</a>.
+4. **Check the count.** If every node made it into the order, you're done. If the queue empties early, the leftover nodes all wait on each other: there is a **cycle**, and no valid order exists. Pick **Contains a cycle** to watch this happen.
+
+The queue and the order are drawn as strips under the graph: each node's tile flies from one to the other when it's processed.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| All cases | O(V + E) | Each node is queued and dequeued once; each arrow is counted once and removed once. |
+| Space | O(V) | The in-degree array and the queue. |
+
+## When to use it, and when not
+
+- **Use it:** Scheduling with dependencies: course plans, build systems, package installs, spreadsheet recalculation, task pipelines.
+- **Use it:** Detecting cycles in a directed graph: an incomplete order *is* the proof.
+- **Use it:** As the first step of shortest or longest paths in a DAG, which become a single pass in topological order.
+- **Skip it:** Undirected graphs: "before" has no meaning without arrow direction.
+- **Skip it:** When you need *all* orders or the lexicographically smallest one, use a priority queue instead of a plain queue (same skeleton).
+
+## Pitfalls & interview tips
+
+- The order is usually **not unique**. Any order that respects the arrows is correct; this one comes from a FIFO queue seeded in node order.
+- Forgetting to check `len(order) == n` turns a cycle into a silently wrong, partial answer.
+- The **DFS variant**: run DFS and push each node onto a list when it *finishes* (post-order); the reversed list is a topological order. A node met again while still on the recursion stack (a "grey" node) means a cycle. Both are O(V + E); Kahn's is iterative and makes cycle reporting obvious.
+- Classic prompts: "Course Schedule" (can all courses be finished?), "Course Schedule II" (give an order), "Alien Dictionary" (build the arrows from adjacent words first).
+
+## Related
+
+[Breadth-first search](/algorithms/bfs/) uses the same queue discipline. [Depth-first search](/algorithms/dfs/) powers the post-order variant.

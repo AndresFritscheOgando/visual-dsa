@@ -1,0 +1,50 @@
+[
+  {
+    "input": "4 1 9\nput apple 3\nput pear 5\nput fig 2\nput plum 7\nget pear\nput kiwi 1\ndelete fig\nget fig\nput lime 4",
+    "expected": "5 -1 8 pear=5 apple=3 kiwi=1 plum=7 lime=4"
+  },
+  {
+    "input": "4 0 7\nput cat 1\nput act 2\nput tac 3\nget act\ndelete cat\nget cat\nput cat 9",
+    "expected": "2 -1 4 act=2 tac=3 cat=9"
+  },
+  {
+    "input": "4 0 10\nput ba 53\nput dog 37\ndelete yy\nput dog 73\nput apple 77\nget lime\nput yy 91\nput dog 56\nput dog 11\nget fig",
+    "expected": "-1 -1 4 dog=11 apple=77 yy=91 ba=53"
+  },
+  {
+    "input": "8 1 12\ndelete yy\nput z9 61\nput dog 50\nput lime 17\nput pear 75\nget fig\ndelete ba\nput cat 34\nget pear\nput tac 56\nget plum\nget cat",
+    "expected": "-1 75 -1 34 8 pear=75 cat=34 tac=56 dog=50 z9=61 lime=17"
+  },
+  {
+    "input": "4 1 8\nget cat\nget god\nget god\nput fig 45\nput ab 5\nput z9 68\ndelete fig\nput z9 12",
+    "expected": "-1 -1 -1 4 ab=5 z9=12"
+  },
+  {
+    "input": "8 0 10\nput plum 98\nput apple 63\nget tac\nget act\nget ab\nput fig 13\nput god 44\nput god 76\nget ab\nput act 93",
+    "expected": "-1 -1 -1 -1 8 act=93 apple=63 god=76 plum=98 fig=13"
+  },
+  {
+    "input": "4 1 12\ndelete dog\nput pear 87\nput lime 83\nput cat 55\ndelete pear\ndelete z9\nput ab 15\nget z9\nget z9\nput plum 47\ndelete ba\nput dog 60",
+    "expected": "-1 -1 8 cat=55 dog=60 ab=15 plum=47 lime=83"
+  },
+  {
+    "input": "8 1 5\nget lime\ndelete dog\ndelete z9\ndelete act\nput tac 88",
+    "expected": "-1 8 tac=88"
+  },
+  {
+    "input": "4 0 6\nget ba\nget x\ndelete apple\nget fig\nget apple\nput ab 12",
+    "expected": "-1 -1 -1 -1 4 ab=12"
+  },
+  {
+    "input": "8 1 4\nget kiwi\nput x 7\nput z9 30\nget god",
+    "expected": "-1 -1 8 x=7 z9=30"
+  },
+  {
+    "input": "4 1 13\nput kiwi 22\nput x 81\nput kiwi 70\nput lime 16\nput pear 11\nput god 6\nput fig 49\nput ab 42\nput ba 31\ndelete kiwi\nput ba 0\nput yy 99\nput ab 3",
+    "expected": "16 yy=99 ab=3 ba=0 fig=49 lime=16 x=81 pear=11 god=6"
+  },
+  {
+    "input": "8 0 6\nget yy\nput ab 46\nget lime\ndelete x\nput cat 63\ndelete x",
+    "expected": "-1 -1 8 cat=63 ab=46"
+  }
+]

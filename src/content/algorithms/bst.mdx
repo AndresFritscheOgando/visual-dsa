@@ -1,0 +1,46 @@
+---
+slug: bst
+description: Insert, search and delete in a binary search tree, with the value being placed floating through the tree and every delete case animated.
+---
+
+## Intuition
+
+A binary search tree is binary search frozen into a structure: at every node, everything in the left subtree is smaller and everything in the right subtree is larger. To find something you only ever go left or right — one path from root to leaf.
+
+## How it works
+
+**Insert**: compare with the node, go left if smaller, right if larger, and attach the new value at the empty spot you fall into. The orange ball is the value being carried down. <a data-seek="phase:0">See the first insert</a>.
+
+**Search**: the same walk; stop when you find the value or fall off the tree.
+
+**Delete** has three cases:
+1. **Leaf** — just remove it.
+2. **One child** — splice the node out; its child takes its place.
+3. **Two children** — copy in the **in-order successor** (smallest value in the right subtree), then delete that successor instead.
+
+The default **Classic** sequence covers every case. Try **Sorted inserts** to see the tree degenerate into a linked list.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| Best / Average | O(log n) | A random tree has height about 2·ln n. |
+| Worst | O(n) | Sorted inserts build a straight line of height n. |
+| Space | O(n) | One node per value. |
+
+## When to use it, and when not
+
+- **Use it:** An ordered set or map with fast insert, delete, search, min/max, successor and range queries.
+- **Use it:** In-order traversal gives sorted output for free.
+- **Skip it:** Adversarial or sorted input without balancing — use a self-balancing tree like [AVL](/algorithms/avl/) or red-black.
+- **Skip it:** You only need membership tests — a hash set is O(1) on average.
+
+## Pitfalls & interview tips
+
+- "Validate a BST": checking only parent/child pairs is wrong — pass down (min, max) bounds.
+- Handle duplicates explicitly (ignore, count, or always send them one way).
+- In-order successor: leftmost node of the right subtree, or the first ancestor you reach from a left child.
+
+## Related
+
+[AVL trees](/algorithms/avl/) add rotations to keep the height O(log n). [Binary search](/algorithms/binary-search/) is the same idea on a sorted array.

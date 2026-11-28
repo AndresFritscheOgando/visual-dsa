@@ -1,0 +1,24 @@
+function failureTable(p)              ▹ lps[i]: longest proper prefix of p[0..i] that is also a suffix
+  lps[0] ← 0; len ← 0; i ← 1                             // @a:lps-init
+  while i < length(p) do
+    if p[i] = p[len] then
+      len ← len + 1; lps[i] ← len; i ← i + 1             // @a:lps-match
+    else if len > 0 then
+      len ← lps[len − 1]          ▹ try the next shorter border  // @a:lps-fallback
+    else
+      lps[i] ← 0; i ← i + 1                              // @a:lps-zero
+  return lps
+
+function kmpSearch(text, p)
+  lps ← failureTable(p); i ← 0; j ← 0; found ← []
+  while i < length(text) do
+    if text[i] = p[j] then
+      i ← i + 1; j ← j + 1                               // @a:match
+      if j = length(p) then
+        found.append(i − j)                              // @a:found
+        j ← lps[j − 1]            ▹ keep the overlap, slide on // @a:shift
+    else if j > 0 then
+      j ← lps[j − 1]              ▹ slide the pattern, i stays  // @a:shift
+    else
+      i ← i + 1                                          // @a:advance
+  return found                                           // @a:result

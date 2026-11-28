@@ -1,0 +1,50 @@
+[
+  {
+    "input": "ABCBDAB\nBDCABA",
+    "expected": "4 BCBA"
+  },
+  {
+    "input": "AAA\nBBB",
+    "expected": "0"
+  },
+  {
+    "input": "X\nX",
+    "expected": "1 X"
+  },
+  {
+    "input": "CCDCAC\nAA",
+    "expected": "1 A"
+  },
+  {
+    "input": "DBBDDAD\nBADCBA",
+    "expected": "3 DBA"
+  },
+  {
+    "input": "DDBBCDADBB\nD",
+    "expected": "1 D"
+  },
+  {
+    "input": "CDDDAB\nBDBDCDBCAA",
+    "expected": "4 DDDA"
+  },
+  {
+    "input": "CD\nDBBDAA",
+    "expected": "1 D"
+  },
+  {
+    "input": "BAAC\nB",
+    "expected": "1 B"
+  },
+  {
+    "input": "D\nBBCDDDCAACBC",
+    "expected": "1 D"
+  },
+  {
+    "input": "BBBDCAB\nCAD",
+    "expected": "2 CA"
+  },
+  {
+    "input": "AAAC\nA",
+    "expected": "1 A"
+  }
+]

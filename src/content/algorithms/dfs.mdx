@@ -1,0 +1,41 @@
+---
+slug: dfs
+description: Watch depth-first search dive down one corridor, hit dead ends and backtrack. Recursion and the call stack made visible on a maze and on graphs.
+---
+
+## Intuition
+
+Exploring a cave with a ball of string: keep taking the first unexplored passage. When you hit a dead end, follow the string back to the last junction with an untried passage. That's DFS — and the ball of string is the **call stack**.
+
+## How it works
+
+1. **Visit** a node and mark it. <a data-seek="step:0">Start here</a>.
+2. Recurse into the first neighbour that hasn't been visited — go deeper.
+3. If every neighbour is already visited, it's a **dead end**: return (backtrack) to the caller. Backtracked cells dim.
+4. Stop when you reach the goal; the path is the chain of calls still on the stack.
+
+Watch the **Call stack** panel grow as DFS dives and shrink as it backtracks. Each chapter starts a new dive after a backtrack.
+
+## Complexity, and why
+
+| | | |
+|---|---|---|
+| Time | O(V + E) | Each node is visited once, each edge checked once. |
+| Space | O(V) | The recursion depth can reach the number of nodes. |
+
+## When to use it, and when not
+
+- **Use it:** Does a path exist? Connected components, cycle detection, topological sort, maze generation.
+- **Use it:** Exploring all possibilities: backtracking problems (permutations, N-queens, Sudoku).
+- **Skip it:** Shortest paths — DFS finds *a* path, often a winding one. Compare its path with BFS on the same maze.
+
+## Pitfalls & interview tips
+
+- Deep recursion can overflow the stack on big graphs; convert to an explicit stack if needed.
+- Mark visited **before** recursing or you'll revisit nodes through cycles.
+- Pre-order vs post-order positions matter: topological sort uses post-order (add a node after its children).
+- The neighbour order changes the path found — results aren't unique.
+
+## Related
+
+[BFS](/algorithms/bfs/) is the queue-based sibling that guarantees shortest paths. DFS on a tree is exactly the traversal behind [BST](/algorithms/bst/) in-order output.

@@ -1,0 +1,52 @@
+---
+slug: knapsack
+description: The 0/1 knapsack table weighs skipping each item against taking it for every capacity, then a traceback reveals which items make up the best value.
+---
+
+## Intuition
+
+You have a bag that holds weight W and items with a weight and a value. Each item is taken whole or left behind (that's the "0/1"). Which items give the most value without going over?
+
+Greedy by value-per-weight fails: one heavy, valuable item can beat two light ones. Instead, answer a smaller question for every pair: *what's the best value using only the first k items with capacity c?* Each answer comes from a single decision about item k.
+
+## How it works
+
+Rows are items (row 0 = no items), columns are capacities 0 … W. Row 0 is all zeros.
+
+For item k with weight w and value v, at capacity c:
+
+- **It doesn't fit** (w > c): the answer is the cell above, the best without it.
+- **It fits**: compare **skip** (cell above) with **take** (v plus the best for the capacity that's left, c − w, from the row above). Both read cells light up; the larger wins. <a data-seek="phase:1">Watch item 2 weigh skipping against taking</a>.
+
+Reading only the row above is what makes it **0/1**: item k can be used once. (Reading the *current* row instead gives the unbounded knapsack.)
+
+**Trace back** from the bottom-right: if a cell differs from the one above, item k was taken, so jump left by its weight; otherwise step up. <a data-seek="end">See the chosen items</a>.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| All cases | O(n·W) | One cell per item and capacity, each O(1). |
+| Space | O(n·W) | The table, kept for the traceback. |
+
+For the value alone, one row is enough: iterate capacities **downwards** so every read still sees the previous item's row, O(W) space.
+
+O(n·W) is *pseudo-polynomial*: W is a number, not a count, so doubling its digits squares the work. Knapsack is NP-hard in general.
+
+## When to use it, and when not
+
+- **Use it:** Budget allocation, choosing tasks under a time limit, cargo loading, any "pick a subset under one capacity".
+- **Use it:** Its variants: subset sum, partition into equal sums, target sum, coin change counts.
+- **Skip it:** Huge capacities (W in the millions with many items): use branch and bound or approximation schemes.
+- **Skip it:** Divisible items (fractional knapsack): greedy by value per weight is optimal there.
+
+## Pitfalls & interview tips
+
+- In the one-row version, looping capacities upwards silently lets an item be reused.
+- Initialise row 0 to 0 for "at most W"; use −∞ except dp[0] = 0 when the weight must be **exactly** W.
+- Watch for disguised knapsacks: "Partition Equal Subset Sum" is knapsack with values equal to weights and W = sum / 2.
+- Classic prompts: "Partition Equal Subset Sum", "Target Sum", "Ones and Zeroes" (two capacities).
+
+## Related
+
+[Longest common subsequence](/algorithms/lcs/) uses the same fill-then-trace-back table on two strings.

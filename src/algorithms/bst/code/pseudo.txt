@@ -1,0 +1,23 @@
+function insert(node, x)
+  if node = null then return new Node(x)          // @a:attach
+  if x < node.key then node.left ← insert(node.left, x)      // @a:insert-go
+  else if x > node.key then node.right ← insert(node.right, x) // @a:insert-go
+  ▹ x = node.key: duplicates are ignored          // @a:dup
+  return node
+
+function search(node, x)
+  while node ≠ null do
+    if x = node.key then return true              // @a:found
+    node ← (x < node.key) ? node.left : node.right  // @a:search-go
+  return false                                    // @a:missing
+
+function delete(node, x)
+  if node = null then return null   ▹ not found   // @a:missing
+  if x < node.key then node.left ← delete(node.left, x)       // @a:delete-go
+  else if x > node.key then node.right ← delete(node.right, x) // @a:delete-go
+  else
+    if node.left = null then return node.right    // @a:unlink
+    if node.right = null then return node.left    // @a:unlink
+    s ← leftmost node of node.right               // @a:successor
+    node.key ← s.key; node.right ← delete(node.right, s.key)  // @a:successor
+  return node

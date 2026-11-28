@@ -1,0 +1,8 @@
+function binarySearch(a, target)
+  lo ← 0; hi ← n − 1                             // @a:init
+  while lo ≤ hi do
+    mid ← ⌊(lo + hi) / 2⌋                        // @a:mid
+    if a[mid] = target then return mid           // @a:found
+    if a[mid] < target then lo ← mid + 1         // @a:right
+    else hi ← mid − 1                            // @a:left
+  return −1                                      // @a:missing

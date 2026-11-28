@@ -1,0 +1,12 @@
+function topologicalSort(n, edges)
+  indeg ← array of n zeros
+  for each edge (u → v) do indeg[v] ← indeg[v] + 1         // @a:count
+  queue ← every node u with indeg[u] = 0, in order       // @a:seed-queue
+  order ← empty list
+  while queue is not empty do
+    u ← queue.dequeue(); order.append(u)                  // @a:dequeue
+    for each edge (u → v) do
+      indeg[v] ← indeg[v] − 1                             // @a:relax,ready
+      if indeg[v] = 0 then queue.enqueue(v)               // @a:ready
+  if length(order) = n then return order                  // @a:result
+  return CYCLE  ▹ the rest wait on each other forever     // @a:cycle

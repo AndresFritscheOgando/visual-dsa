@@ -1,0 +1,44 @@
+---
+slug: binary-search
+description: Watch binary search halve a sorted array every step with lo, mid and hi markers. Find any value among a million in about twenty probes.
+---
+
+## Intuition
+
+Guess a number between 1 and 100: the smart first guess is 50. "Too low" throws away half the possibilities in one question. Binary search does exactly that on a **sorted** array: look at the middle, and discard the half that can't contain the target.
+
+## How it works
+
+1. Keep a window `[lo..hi]` that must contain the target if it exists.
+2. Probe the middle: `mid = ⌊(lo + hi) / 2⌋`. <a data-seek="step:1">See the first probe</a>.
+3. If `a[mid]` is the target — done.
+4. If `a[mid] < target`, everything left of `mid` is too small: `lo = mid + 1`. Otherwise `hi = mid − 1`. The discarded values fade out.
+5. If the window becomes empty (`lo > hi`), the target isn't there.
+
+Set **Target → A missing value** to watch the window collapse to nothing.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| Best | O(1) | The first middle is the target. |
+| Average / Worst | O(log n) | Each probe halves the window: 1,000,000 → 20 probes. |
+| Space | O(1) | Iterative version. |
+
+## When to use it, and when not
+
+- **Use it:** Any **sorted** array or any monotonic yes/no question ("binary search on the answer").
+- **Use it:** Finding insertion points, first/last occurrences, square roots, capacity planning problems.
+- **Skip it:** Unsorted data — sorting first costs O(n log n); a hash set is better for single lookups.
+- **Skip it:** Linked lists — no O(1) access to the middle.
+
+## Pitfalls & interview tips
+
+- Infinite loops come from updating `lo = mid` instead of `mid + 1`.
+- `(lo + hi) / 2` overflows in 32-bit integers; use `lo + (hi − lo) / 2`.
+- Be explicit about your invariant (`[lo, hi]` inclusive vs `[lo, hi)` half-open) and stick to it.
+- Variants interviewers love: first position ≥ x (lower bound), rotated sorted arrays, peak finding.
+
+## Related
+
+A [binary search tree](/algorithms/bst/) is binary search turned into a data structure that also supports fast inserts and deletes.

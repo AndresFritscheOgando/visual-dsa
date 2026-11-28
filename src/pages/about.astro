@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="About" description="Why visual-dsa exists, how the visualizations work, and how to contribute a new algorithm.">
+  <article class="prose-page prose">
+    <h1>About visual-dsa</h1>
+    <p>
+      Most people meet algorithms as static diagrams and code listings, and memorize them without ever
+      <em>seeing</em> them run. visual-dsa is a free, open-source library of cinematic, interactive 3D
+      visualizations for CS students and anyone preparing for technical interviews.
+    </p>
+    <h2>How it works</h2>
+    <p>
+      Each algorithm runs once on your input and records a <strong>trace</strong>: every comparison,
+      swap, visit and rotation, grouped into chapters. The 3D scene is a pure function of the position on
+      that timeline, which is why you can scrub backwards, step over a whole partition, or share a link
+      to one exact moment.
+    </p>
+    <h2>The visual language</h2>
+    <p>
+      The same colours and cues mean the same thing everywhere: <strong>cyan &amp; raised</strong> = being
+      compared, <strong>amber &amp; lifted</strong> = moving, <strong>magenta</strong> = pivot / current,
+      <strong>teal</strong> = frontier, <strong>blue</strong> = visited, <strong>green</strong> = done.
+      Every state also has a non-colour cue (height, size, labels) so it reads for colour-blind learners.
+      Reduced-motion preferences turn off the cinematic camera.
+    </p>
+    <h2>Correct code, always</h2>
+    <p>
+      Every snippet (pseudocode, Python, JavaScript, Java and C++) runs against shared test cases in CI,
+      and an automated check guarantees that every highlighted step exists in every language.
+    </p>
+    <h2>Contribute</h2>
+    <p>
+      Code is MIT licensed and the explanations are CC BY 4.0. Adding an algorithm means adding one folder:
+      metadata and settings, a trace generator, five code files and an explanation page. See
+      <code>CONTRIBUTING.md</code> in the repository for the checklist.
+    </p>
+  </article>
+</Base>

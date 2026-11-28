@@ -1,0 +1,18 @@
+function insert(node, x)
+  if node = null then return new Node(x)          // @a:attach
+  if x < node.key then node.left ← insert(node.left, x)       // @a:go
+  else if x > node.key then node.right ← insert(node.right, x) // @a:go
+  else return node
+  node.height ← 1 + max(h(node.left), h(node.right))           // @a:height
+  b ← h(node.left) − h(node.right)
+  if b > 1 and x < node.left.key then return rotateRight(node)  // @a:rotate-right
+  if b < −1 and x > node.right.key then return rotateLeft(node) // @a:rotate-left
+  if b > 1 and x > node.left.key then                          // @a:rotate-lr
+    node.left ← rotateLeft(node.left); return rotateRight(node) // @a:rotate-lr
+  if b < −1 and x < node.right.key then                        // @a:rotate-rl
+    node.right ← rotateRight(node.right); return rotateLeft(node) // @a:rotate-rl
+  return node
+
+function rotateRight(y)
+  x ← y.left; y.left ← x.right; x.right ← y
+  update heights of y then x; return x

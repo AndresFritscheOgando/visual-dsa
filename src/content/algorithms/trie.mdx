@@ -1,0 +1,46 @@
+---
+slug: trie
+description: A trie stores words as paths of letters. Watch insert grow new branches only where words differ, and see why search and prefix checks differ by one flag.
+---
+
+## Intuition
+
+Write the words *cat*, *car* and *cart* one under another and you'll notice they share "ca". A **trie** (from re*trie*val) stores that shared start once: every edge is a letter, every path from the root spells a prefix, and a node marked **end of word** (the ring) says "a word stops here".
+
+Lookups never compare whole words. They follow one edge per letter, so the cost depends on the word's length, not on how many words are stored.
+
+## How it works
+
+- **Insert**: walk from the root letter by letter. Follow an edge when it exists; when it doesn't, create a node for it (orange). At the last letter, set the end-of-word mark. <a data-seek="phase:2">See "cart" reuse the path of "car"</a>.
+- **Search**: walk the same way. A missing edge means the word isn't there. If every letter is found, the answer is the end-of-word mark on the last node.
+- **Prefix (startsWith)**: identical walk, but reaching the last node is enough. That is the **only** difference from search: compare <a data-seek="phase:5">search "ca"</a> with <a data-seek="phase:6">prefix "ca"</a>.
+
+The default sequence also inserts *do* after *dog*: no new node is needed, only a new mark.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| Insert / search / prefix | O(L) | One edge per letter of the word, L letters. |
+| Space | O(total letters) | At most one node per inserted letter; shared prefixes are stored once. |
+
+With a fixed alphabet, picking a child is O(1) (an array of 26) or O(log σ) (a sorted map).
+
+## When to use it, and when not
+
+- **Use it:** Prefix queries: autocomplete, "does any word start with…", counting words with a prefix.
+- **Use it:** Word games and grids (Boggle, word search): prune a search the moment a path isn't a prefix of any word.
+- **Use it:** Longest common prefix, and IP routing tables (a binary trie on address bits).
+- **Skip it:** Exact-match lookups only: a [hash table](/algorithms/hash-table/) is simpler and usually smaller.
+- **Skip it:** Huge alphabets with few words: child arrays waste memory; use maps or a compressed (radix) trie.
+
+## Pitfalls & interview tips
+
+- Forgetting the end-of-word flag makes "ca" look like a stored word after inserting "cat".
+- Children as a 26-slot array is fastest for lowercase letters; a hash map handles any characters. Say which you picked and why.
+- Deleting a word: clear the mark, then remove nodes bottom-up only while they have no children and no mark.
+- Classic prompts: "Implement Trie", "Word Search II", "Design Add and Search Words" (a `.` wildcard means trying every child).
+
+## Related
+
+A [binary search tree](/algorithms/bst/) also stores a set, but compares whole keys at every node. A [hash table](/algorithms/hash-table/) answers exact lookups in O(1) on average but can't answer prefix questions.

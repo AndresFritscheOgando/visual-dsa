@@ -1,0 +1,17 @@
+procedure mergeSort(a, lo, hi)                   // @a:call
+  if lo ≥ hi then return                         // @a:base
+  mid ← ⌊(lo + hi) / 2⌋                          // @a:split
+  mergeSort(a, lo, mid)                          // @a:recurse
+  mergeSort(a, mid + 1, hi)                      // @a:recurse
+  merge(a, lo, mid, hi)
+
+procedure merge(a, lo, mid, hi)
+  L ← a[lo..mid]; R ← a[mid+1..hi]; i ← 0; j ← 0; k ← lo
+  while i < |L| and j < |R| do
+    if L[i] ≤ R[j] then                          // @a:compare
+      a[k] ← L[i]; i ← i + 1                     // @a:take
+    else a[k] ← R[j]; j ← j + 1                  // @a:take
+    k ← k + 1
+  copy what's left of L or R into a[k..hi]       // @a:rest
+
+mergeSort(a, 0, n − 1); output a                 // @a:end

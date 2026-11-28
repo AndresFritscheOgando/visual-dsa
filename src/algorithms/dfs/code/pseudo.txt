@@ -1,0 +1,8 @@
+function dfs(u)
+  visited[u] ← true; record u                    // @a:visit
+  if u = goal then return true                   // @a:found
+  for each neighbour v of u do
+    if not visited[v] and dfs(v) then return true
+  return false          ▹ dead end: backtrack    // @a:backtrack
+
+if not dfs(start) then goal is unreachable       // @a:missing

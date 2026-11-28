@@ -1,0 +1,58 @@
+[
+  {
+    "input": "abcabcbbpwwkew",
+    "expected": "3 abc"
+  },
+  {
+    "input": "bbbbb",
+    "expected": "1 b"
+  },
+  {
+    "input": "pwwkew",
+    "expected": "3 wke"
+  },
+  {
+    "input": "a",
+    "expected": "1 a"
+  },
+  {
+    "input": "abcdef",
+    "expected": "6 abcdef"
+  },
+  {
+    "input": "dvdf",
+    "expected": "3 vdf"
+  },
+  {
+    "input": "abba",
+    "expected": "2 ab"
+  },
+  {
+    "input": "cbcdddaccaebbcadbcecbad",
+    "expected": "5 adbce"
+  },
+  {
+    "input": "bbbdacedbddbbcecddceaedcabae",
+    "expected": "5 bdace"
+  },
+  {
+    "input": "badbcddddcadaadcdccaeeebeccaddce",
+    "expected": "4 adbc"
+  },
+  {
+    "input": "bedcdbcbbecdcadaedbcbdbebeebaaeedbbabca",
+    "expected": "5 aedbc"
+  },
+  {
+    "input": "cce",
+    "expected": "2 ce"
+  },
+  {
+    "input": "beabdeceabeebeeebcdecbbdeebcdadb",
+    "expected": "5 abdec"
+  },
+  {
+    "input": "ebebabbbbbdcdebdcdadbcbda",
+    "expected": "4 cdeb"
+  }
+]

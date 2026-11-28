@@ -1,0 +1,23 @@
+function insert(root, word)
+  node ← root                                              // @a:walk
+  for each letter c of word do
+    if node.children[c] = null then
+      node.children[c] ← new Node()                        // @a:create
+    node ← node.children[c]                                // @a:walk
+  if node.end then return  ▹ already a word               // @a:dup
+  node.end ← true                                          // @a:mark-end
+
+function walk(root, word)
+  node ← root
+  for each letter c of word do
+    if node.children[c] = null then return null            // @a:missing
+    node ← node.children[c]
+  return node
+
+function search(root, word)
+  node ← walk(root, word)
+  if node ≠ null and node.end then return true             // @a:found
+  return false  ▹ missing letter, or no word ends here     // @a:not-word
+
+function startsWith(root, prefix)
+  return walk(root, prefix) ≠ null  ▹ no end-of-word check // @a:prefix-yes

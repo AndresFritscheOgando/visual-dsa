@@ -1,0 +1,19 @@
+---
+import { ALGORITHMS } from "../../algorithms/registry";
+import Catalog from "../../catalog/Catalog";
+import { t } from "../../i18n/en";
+import Base from "../../layouts/Base.astro";
+
+const items = ALGORITHMS.map((m) => m.meta);
+---
+
+<Base title={t.catalog.title} description="Browse every visualized algorithm, data structure and pattern: sorting, searching, pathfinding, trees, graphs, dynamic programming, lists, hashing and strings. Filter by family and properties, and track what you've completed.">
+  <section class="page-head">
+    <h1>{t.catalog.title}</h1>
+    <p class="lede">
+      {items.length} algorithms, each with a cinematic 3D player, synced code in five languages and a
+      plain-language explanation.
+    </p>
+  </section>
+  <Catalog client:load items={items} />
+</Base>

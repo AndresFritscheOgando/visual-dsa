@@ -1,0 +1,10 @@
+function bfs(G, s, t)
+  dist[s] ← 0; queue ← [s]                       // @a:init
+  while queue is not empty do
+    u ← queue.dequeue()                          // @a:dequeue
+    if u = t then return dist[t]                 // @a:found
+    for each neighbour v of u do
+      if dist[v] is undefined then               // @a:enqueue
+        dist[v] ← dist[u] + 1; parent[v] ← u     // @a:enqueue
+        queue.enqueue(v)                         // @a:enqueue
+  return −1             ▹ t is unreachable       // @a:missing

@@ -1,0 +1,46 @@
+▹ Node = (value, next); the list stores only head
+head ← null                                                // @a:start
+
+function append(v)
+  node ← new Node(v)                                       // @a:create
+  if head = null then head ← node; return                  // @a:link-head
+  curr ← head
+  while curr.next ≠ null do curr ← curr.next               // @a:walk
+  curr.next ← node                                         // @a:link
+
+function prepend(v)
+  node ← new Node(v)                                       // @a:create
+  node.next ← head                                         // @a:link
+  head ← node                                              // @a:link-head
+
+function insert(v, pos)          ▹ pos ≤ 0 → prepend; past the end → append
+  if pos ≤ 0 or head = null then return prepend(v)
+  prev ← head
+  repeat pos − 1 times while prev.next ≠ null: prev ← prev.next  // @a:walk
+  node ← new Node(v)                                       // @a:create
+  node.next ← prev.next     ▹ first keep the rest reachable // @a:link
+  prev.next ← node          ▹ then re-point prev            // @a:link
+
+function delete(v)
+  prev ← null; curr ← head
+  while curr ≠ null do
+    if curr.value = v then                                 // @a:found
+      if prev = null then head ← curr.next else prev.next ← curr.next  // @a:unlink
+      return true
+    prev ← curr; curr ← curr.next                          // @a:walk
+  return false                                             // @a:missing
+
+function find(v)
+  curr ← head; i ← 0
+  while curr ≠ null do
+    if curr.value = v then return i                        // @a:found
+    curr ← curr.next; i ← i + 1                            // @a:walk
+  return −1                                                // @a:missing
+
+function reverse()
+  prev ← null; curr ← head                                 // @a:reverse-start
+  while curr ≠ null do
+    next ← curr.next        ▹ save it before breaking the link // @a:save-next
+    curr.next ← prev                                       // @a:flip
+    prev ← curr; curr ← next                               // @a:advance
+  head ← prev                                              // @a:reverse-done

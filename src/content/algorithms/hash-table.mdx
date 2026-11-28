@@ -1,0 +1,48 @@
+---
+slug: hash-table
+description: A hash table with separate chaining. See each key hashed to its bucket, collisions grow a chain, and the table double and rehash every entry when it gets full.
+---
+
+## Intuition
+
+To find a key in an array you'd search it. A **hash table** computes where the key should be instead: a hash function turns the key into a number, and `hash % capacity` picks one of the buckets. Go straight there.
+
+Different keys can land in the same bucket: a **collision**. With **separate chaining** each bucket holds a short list (a chain) of entries, and you only search that chain. Keep chains short by growing the table before it gets crowded.
+
+## How it works
+
+The hash here is deliberately simple and visible: the **sum of the character codes**. hash("apple") = 97 + 112 + 112 + 108 + 101 = 530, and 530 % 4 = bucket 2.
+
+- **put(key, value)**: hash, jump to the bucket, walk its chain. Found the key: update the value. Not found: append a new entry.
+- **get(key)**: hash, jump, walk the chain comparing keys. Reaching the end means the key isn't there.
+- **delete(key)**: find it the same way and unlink it from the chain.
+- **Resize**: after an insert, if size / capacity (the **load factor**) passes 0.75, allocate twice as many buckets and move every entry. Its bucket changes, because `hash % capacity` depends on the capacity. <a data-seek="phase:4">Watch the resize</a>.
+
+The default operations make fig and plum collide with apple in bucket 2 <a data-seek="phase:2">(see the chain grow)</a>, then trigger a resize from 4 to 8 buckets.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| Average | O(1) | A good hash spreads n keys over ≥ n / 0.75 buckets, so chains hold about one entry. |
+| Worst | O(n) | Every key in one bucket: the chain is a linked list. |
+| Resize | O(n), amortised O(1) | Doubling means a resize happens after n/2 cheap inserts, which pay for it. |
+| Space | O(n) | Buckets plus one entry per key. |
+
+## When to use it, and when not
+
+- **Use it:** Lookups by key: counting, de-duplication, caches, indexes, "have I seen this before?".
+- **Use it:** As the O(1) half of other structures: an [LRU cache](/algorithms/lru-cache/) pairs one with a linked list.
+- **Skip it:** You need keys in order, ranges or nearest-neighbour queries: use a balanced tree like [AVL](/algorithms/avl/).
+- **Skip it:** Prefix queries: use a [trie](/algorithms/trie/).
+
+## Pitfalls & interview tips
+
+- The sum-of-codes hash is for seeing; it's terrible in practice. Anagrams ("cat", "act", "tac") always collide. Real tables use hashes that mix every bit (polynomial rolling hashes, SipHash, MurmurHash), and some randomise them to resist attacks that flood one bucket.
+- **Open addressing** is the main alternative to chaining: on a collision, probe the next slot (linear probing) in one flat array. It's cache-friendly but needs tombstones for deletes and a lower load factor.
+- Mutable keys break hash tables: if a key's hash changes after insertion, it's lost in the wrong bucket.
+- Classic prompts: "Two Sum", "Group Anagrams", "Design HashMap", "Longest Consecutive Sequence".
+
+## Related
+
+[LRU cache](/algorithms/lru-cache/) builds on this. A [trie](/algorithms/trie/) is the alternative when keys are strings and prefixes matter.

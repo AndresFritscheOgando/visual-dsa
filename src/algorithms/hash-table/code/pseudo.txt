@@ -1,0 +1,30 @@
+function hash(key) = sum of the character codes of key     // @a:hash
+▹ buckets: array of chains; size = number of entries
+
+function bucketOf(key)
+  return buckets[hash(key) mod length(buckets)]            // @a:hash,probe
+
+function put(key, value)
+  chain ← bucketOf(key)
+  for each entry in chain do
+    if entry.key = key then                                // @a:chain
+      entry.value ← value; return                          // @a:update
+  chain.append((key, value)); size ← size + 1              // @a:insert
+  if size > 0.75 × length(buckets) then resize()           // @a:resize
+
+function get(key)
+  for each entry in bucketOf(key) do
+    if entry.key = key then return entry.value             // @a:chain,found
+  return nothing                                           // @a:missing
+
+function delete(key)
+  chain ← bucketOf(key)
+  for each entry in chain do
+    if entry.key = key then                                // @a:chain
+      remove entry from chain; size ← size − 1; return     // @a:remove
+  ▹ not found: nothing to delete                           // @a:missing
+
+function resize()
+  old ← buckets; buckets ← 2 × length(old) empty chains    // @a:resize
+  for each chain in old, each entry in chain do
+    bucketOf(entry.key).append(entry)  ▹ new bucket: new capacity // @a:rehash

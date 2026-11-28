@@ -1,0 +1,43 @@
+---
+slug: merge-sort
+description: Watch merge sort split an array into layers until single values remain, then merge sorted halves back up. The divide and conquer tree, visualized in 3D.
+---
+
+## Intuition
+
+Sorting a huge pile is hard; sorting a pile of one is trivial. So split the pile in half, then in half again, until every pile has one item. Now walk back up: **merging** two sorted piles is easy — just keep taking the smaller of the two front items.
+
+## How it works
+
+1. **Split** the range at `mid`. Each recursion level sinks one layer deeper in the scene, so the recursion tree is literally drawn in front of you. <a data-seek="step:2">See the first split</a>.
+2. Keep splitting until a range holds a single value — it's trivially sorted.
+3. **Merge**: compare the front of the left half (`i`) with the front of the right half (`j`), and write the smaller one into position `k` one layer up.
+4. When one half runs out, **copy the rest** of the other half.
+
+Turn the camera to **Free orbit** and look at the layers from the side to see the split/merge tree.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| Best | O(n log n) | log n layers, each merged in O(n). |
+| Average | O(n log n) | Same — the work doesn't depend on the input order. |
+| Worst | O(n log n) | Guaranteed. |
+| Space | O(n) | Merging needs a temporary copy of the halves. |
+
+## When to use it, and when not
+
+- **Use it:** You need a **stable** sort with a guaranteed O(n log n) worst case.
+- **Use it:** Linked lists (merging needs no random access) and **external sorting** of data that doesn't fit in memory.
+- **Skip it:** Memory is tight — the O(n) buffer hurts; heap sort is in place.
+
+## Pitfalls & interview tips
+
+- Use `left[i] <= right[j]` (not `<`) so equal values keep their order — that's what makes it stable.
+- Compute `mid = lo + (hi − lo) / 2` in languages with fixed-width integers to avoid overflow.
+- Bottom-up (iterative) merge sort avoids recursion entirely: merge runs of 1, 2, 4, 8…
+- Classic follow-up: count inversions in O(n log n) by counting during the merge.
+
+## Related
+
+Merge sort does its work **after** recursing; [quicksort](/algorithms/quick-sort/) does it **before**. [Race them](/compare/?kind=sorting&lanes=merge-sort,quick-sort,heap-sort).

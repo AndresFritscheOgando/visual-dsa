@@ -1,0 +1,114 @@
+---
+import "@fontsource/geist-sans/400.css";
+import "@fontsource/geist-sans/500.css";
+import "@fontsource/geist-sans/600.css";
+import "@fontsource/geist-sans/800.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "../styles/global.css";
+import "../styles/pages.css";
+import { MoonIcon, SunIcon } from "@phosphor-icons/react/dist/ssr";
+import { t } from "../i18n/en";
+
+interface Props {
+  title: string;
+  description: string;
+  bare?: boolean;
+}
+const { title, description, bare = false } = Astro.props;
+const fullTitle = title === t.siteName ? `${t.siteName}: ${t.tagline}` : `${title} | ${t.siteName}`;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <script is:inline>
+      // Saved choice wins; otherwise follow the OS until the user picks one.
+      try {
+        const th = localStorage.getItem("vdsa:theme");
+        document.documentElement.dataset.theme =
+          th === "light" || th === "dark"
+            ? th
+            : matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+      } catch {}
+    </script>
+  </head>
+  <body class={bare ? "bare" : ""}>
+    {
+      !bare && (
+        <header class="site-header">
+          <a class="brand" href="/">
+            <span class="logo" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            {t.siteName}
+          </a>
+          <nav aria-label="Main">
+            <a href="/algorithms/" class:list={{ on: path.startsWith("/algorithms") }}>
+              {t.nav.catalog}
+            </a>
+            <a href="/compare/" class:list={{ on: path.startsWith("/compare") }}>
+              {t.nav.compare}
+            </a>
+            <a href="/about/" class:list={["nav-about", { on: path.startsWith("/about") }]}>
+              {t.nav.about}
+            </a>
+            <button type="button" id="theme-toggle" class="ghost icon-btn" aria-label={t.themeToggle}>
+              <SunIcon className="when-dark" size={18} weight="bold" aria-hidden="true" />
+              <MoonIcon className="when-light" size={18} weight="bold" aria-hidden="true" />
+            </button>
+          </nav>
+        </header>
+      )
+    }
+    <main>
+      <slot />
+    </main>
+    {
+      !bare && (
+        <footer class="site-footer">
+          <p>{t.footer}</p>
+          <a href="/about/">{t.footerLink}</a>
+        </footer>
+      )
+    }
+    <script>
+      import { inject } from "@vercel/analytics";
+      if (!location.search.includes("embed=1") && location.hostname !== "localhost") inject();
+      const root = document.documentElement;
+      const apply = (next: string, save: boolean) => {
+        root.dataset.theme = next;
+        if (save) {
+          try {
+            localStorage.setItem("vdsa:theme", next);
+          } catch {}
+        }
+        window.dispatchEvent(new CustomEvent("vdsa:theme", { detail: next }));
+      };
+      document.getElementById("theme-toggle")?.addEventListener("click", () => {
+        apply(root.dataset.theme === "light" ? "dark" : "light", true);
+      });
+      // Track OS changes only while the user hasn't chosen explicitly.
+      matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
+        let saved: string | null = null;
+        try {
+          saved = localStorage.getItem("vdsa:theme");
+        } catch {}
+        if (!saved) apply(e.matches ? "light" : "dark", false);
+      });
+    </script>
+  </body>
+</html>

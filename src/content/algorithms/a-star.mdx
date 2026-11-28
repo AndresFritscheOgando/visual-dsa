@@ -1,0 +1,42 @@
+---
+slug: a-star
+description: See A* search head straight for the goal by ranking cells with f = g + h. Compare heuristics and watch it explore a fraction of the maze Dijkstra needs.
+---
+
+## Intuition
+
+Dijkstra floods outward in every direction because it has no idea where the goal is. A* adds a hint: a **heuristic** `h` estimating the remaining distance. It prefers cells that are both cheap to reach (**g**) and look close to the goal (**h**), so the search leans toward the target.
+
+## How it works
+
+1. Score every open cell with **f = g + h**: `g` = steps taken so far, `h` = estimated steps left. <a data-seek="step:0">Start here</a>.
+2. **Expand** the open cell with the lowest `f`.
+3. For each free neighbour, if reaching it through the current cell is cheaper than before, update its `g` and add it to the open set.
+4. When the goal is expanded, trace parents back.
+
+Experiment with **Heuristic h**: *Manhattan* is exact-ish on a 4-way grid; *Zero* turns A* into Dijkstra (watch it flood); *5 × Manhattan* is greedy — fast, but it can return a longer path. Try the **Trap** walls.
+
+## Complexity, and why
+
+| | | |
+|---|---|---|
+| Time | O(E log V) worst case | Same as Dijkstra if h is useless; much less with a good h. |
+| Space | O(V) | Open set, g-scores, parents. |
+
+A* is **optimal** when `h` never overestimates the true distance (admissible). Manhattan distance is admissible on a 4-way grid.
+
+## When to use it, and when not
+
+- **Use it:** Single start, single goal, and a meaningful distance estimate: games, robotics, maps.
+- **Skip it:** You need distances to *every* node — run Dijkstra.
+- **Skip it:** No good heuristic exists — A* degenerates into Dijkstra with extra bookkeeping.
+
+## Pitfalls & interview tips
+
+- An inadmissible heuristic is faster but may return a non-shortest path — that's the speed/quality knob.
+- Break ties toward larger `g` (or smaller `h`) to avoid exploring wide plateaus of equal `f`.
+- Euclidean is admissible on grids too, but weaker than Manhattan for 4-way movement.
+
+## Related
+
+A* is [Dijkstra](/algorithms/dijkstra/) plus a heuristic. [Race all four pathfinders](/compare/?kind=pathfinding) on the same maze to see how much the heuristic saves.

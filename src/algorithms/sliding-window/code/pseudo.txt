@@ -1,0 +1,10 @@
+function longestUniqueSubstring(s)
+  last ← empty map; left ← 0; best ← (start 0, length 0)  // @a:init
+  for right ← 0 to length(s) − 1 do
+    c ← s[right]
+    if c in last and last[c] ≥ left then                 // @a:repeat,expand
+      left ← last[c] + 1    ▹ jump past the earlier copy // @a:shrink
+    last[c] ← right                                      // @a:record,best
+    if right − left + 1 > best.length then
+      best ← (left, right − left + 1)                    // @a:best
+  return best                                            // @a:result

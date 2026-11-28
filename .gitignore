@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+.vercel
+test-results
+playwright-report
+.tmp-snippets
+*.log
+.env
+.tmp-thumbs
+.tmp-*.log
+test-stills

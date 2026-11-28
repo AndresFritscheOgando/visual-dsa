@@ -1,0 +1,12 @@
+procedure quickSort(a, lo, hi)                    // @a:call
+  if lo >= hi then return                         // @a:base
+  p ← choosePivot(a, lo, hi); swap a[p], a[hi]    // @a:pivot
+  pivot ← a[hi]; i ← lo
+  for j ← lo to hi − 1 do
+    if a[j] < pivot then                          // @a:compare
+      swap a[i], a[j]; i ← i + 1                  // @a:swap
+  swap a[i], a[hi]          ▹ pivot is final      // @a:place
+  quickSort(a, lo, i − 1)                         // @a:recurse
+  quickSort(a, i + 1, hi)                         // @a:recurse
+
+quickSort(a, 0, n − 1); output a                  // @a:end

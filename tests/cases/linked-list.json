@@ -1,0 +1,50 @@
+[
+  {
+    "input": "8\nappend 4\nappend 8\nappend 15\nprepend 2\ninsert 6 2\ndelete 8\nfind 15\nreverse",
+    "expected": "3 15 6 4 2"
+  },
+  {
+    "input": "6\nreverse\nfind 3\ndelete 3\ninsert 5 9\ninsert 1 0\nreverse",
+    "expected": "-1 5 1"
+  },
+  {
+    "input": "7\ndelete 17\nprepend 1\nreverse\ninsert 15 0\nreverse\nappend 18\ndelete 8",
+    "expected": "1 15 18"
+  },
+  {
+    "input": "7\nfind 17\nprepend 20\nprepend 1\nappend 12\nappend 14\ndelete 16\ninsert 18 6",
+    "expected": "-1 1 20 12 14 18"
+  },
+  {
+    "input": "7\nprepend 12\nfind 7\nfind 16\nappend 18\nappend 5\nreverse\ninsert 10 0",
+    "expected": "-1 -1 10 5 18 12"
+  },
+  {
+    "input": "11\nappend 1\nfind 17\nprepend 14\ninsert 9 1\ninsert 2 2\nappend 11\ndelete 19\nappend 6\nfind 19\nappend 8\nappend 3",
+    "expected": "-1 -1 14 9 2 1 11 6 8 3"
+  },
+  {
+    "input": "6\ninsert 1 2\ndelete 10\nfind 15\nprepend 12\ninsert 5 2\ninsert 8 1",
+    "expected": "-1 12 8 1 5"
+  },
+  {
+    "input": "5\nreverse\nappend 20\ndelete 9\nappend 10\nappend 16",
+    "expected": "20 10 16"
+  },
+  {
+    "input": "6\nprepend 4\nappend 16\nprepend 16\ninsert 2 5\nreverse\ninsert 17 1",
+    "expected": "2 17 16 4 16"
+  },
+  {
+    "input": "6\nappend 17\nappend 16\ndelete 18\nreverse\ninsert 15 -1\nfind 5",
+    "expected": "-1 15 16 17"
+  },
+  {
+    "input": "8\nreverse\nfind 12\nappend 10\nappend 11\ninsert 19 4\nfind 20\nappend 3\ninsert 4 2",
+    "expected": "-1 -1 10 11 4 19 3"
+  },
+  {
+    "input": "3\nappend 13\nfind 20\nappend 14",
+    "expected": "-1 13 14"
+  }
+]

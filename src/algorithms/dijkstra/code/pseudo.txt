@@ -1,0 +1,10 @@
+function dijkstra(G, s, t)
+  dist[·] ← ∞; dist[s] ← 0; pq ← {(0, s)}        // @a:init
+  while pq is not empty do
+    (d, u) ← pq.popMin()                         // @a:pop
+    if d > dist[u] then continue   ▹ stale entry
+    if u = t then return d                       // @a:found
+    for each edge (u, v, w) do
+      if d + w < dist[v] then                    // @a:relax
+        dist[v] ← d + w; pq.push((dist[v], v))   // @a:relax
+  return −1             ▹ t is unreachable       // @a:missing

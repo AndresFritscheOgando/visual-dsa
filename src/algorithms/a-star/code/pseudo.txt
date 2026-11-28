@@ -1,0 +1,13 @@
+function aStar(grid, start, goal)
+  g[start] ← 0; open ← {(h(start), start)}        // @a:init
+  while open is not empty do
+    u ← open.popMin()      ▹ lowest f = g + h     // @a:pop
+    if u is closed then continue
+    close u
+    if u = goal then return g[goal]               // @a:found
+    for each free neighbour v of u do
+      if g[u] + 1 < g[v] then                     // @a:relax
+        g[v] ← g[u] + 1; open.push((g[v] + h(v), v))   // @a:relax
+  return −1             ▹ no path                 // @a:missing
+
+h(v) = |v.row − goal.row| + |v.col − goal.col|    ▹ Manhattan

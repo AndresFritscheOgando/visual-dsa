@@ -1,0 +1,45 @@
+---
+slug: bubble-sort
+description: Watch bubble sort compare neighbours and swap them until the largest values bubble to the end. The simplest sorting algorithm, visualized step by step.
+---
+
+## Intuition
+
+Walk down a line of people and, every time two neighbours are in the wrong order, swap them. After one full walk the tallest person has been carried all the way to the end — like a bubble rising to the surface. Walk again and the second tallest settles next to them.
+
+## How it works
+
+1. Compare `a[j]` and `a[j+1]` for every `j` in the unsorted part. <a data-seek="step:2">See the first comparison</a>.
+2. If they're out of order, **swap** them. The larger value keeps moving right.
+3. At the end of a **pass**, the largest remaining value is in its final position (it turns green).
+4. If a whole pass makes **no swaps**, the array is sorted — stop early.
+
+Each pass is a chapter on the timeline: use `]` to jump from pass to pass and watch the green "sorted" zone grow from the right.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| Best | O(n) | Already sorted: one pass with no swaps, then stop. |
+| Average | O(n²) | About n²/4 swaps on random input. |
+| Worst | O(n²) | Reversed input: every comparison swaps. |
+| Space | O(1) | Sorts in place. |
+
+Try **Input pattern → Nearly sorted** to see the early exit, then **Reversed** for the worst case.
+
+## When to use it, and when not
+
+- **Use it:** Teaching: it's the clearest illustration of "compare and swap".
+- **Use it:** Tiny or almost-sorted data where code size matters more than speed.
+- **Skip it:** Anything bigger than a few dozen items — insertion sort does the same job with fewer writes.
+
+## Pitfalls & interview tips
+
+- Forgetting the `swapped` flag loses the O(n) best case.
+- The inner loop bound shrinks every pass (`n − 1 − pass`): the tail is already sorted.
+- It's **stable**: equal values never swap past each other because the comparison is strict (`>`).
+- Interviewers mostly ask about it to contrast with O(n log n) sorts — know why it's quadratic.
+
+## Related
+
+[Insertion sort](/algorithms/insertion-sort/) is the practical cousin of bubble sort. To feel the gap between O(n²) and O(n log n), [race bubble sort against quicksort](/compare/?kind=sorting&lanes=bubble-sort,quick-sort).

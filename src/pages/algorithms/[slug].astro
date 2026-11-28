@@ -1,0 +1,107 @@
+---
+import { getCollection, render } from "astro:content";
+import { ALGORITHMS, getModule } from "../../algorithms/registry";
+import { t } from "../../i18n/en";
+import Base from "../../layouts/Base.astro";
+import { codeFor } from "../../lib/codeFiles";
+import Player from "../../player/Player";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("algorithms");
+  return ALGORITHMS.map((m) => ({
+    params: { slug: m.meta.slug },
+    props: { entry: entries.find((e) => e.data.slug === m.meta.slug) },
+  }));
+}
+
+const { slug } = Astro.params;
+const { entry } = Astro.props;
+const mod = getModule(slug!)!;
+const { meta } = mod;
+const code = codeFor(meta.slug);
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+const byslug = (s: string) => getModule(s)?.meta;
+const thumb = `/thumbs/${meta.slug}.webm`;
+---
+
+<Base title={meta.title} description={entry?.data.description ?? meta.summary}>
+  <article class="algo-page">
+    <header class="algo-head">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/algorithms/">{t.nav.catalog}</a><span aria-hidden="true">/</span><a
+          href={`/algorithms/?family=${meta.family}`}>{t.catalog.families[meta.family]}</a
+        >
+      </nav>
+      <h1>{meta.title}</h1>
+      <div class="lede">
+        <p>{meta.summary}</p>
+        {
+          meta.example && (
+            <p class="example">
+              <span class="kind-tag">{t.catalog.kinds.pattern}</span>
+              {t.catalog.exampleProblem}: <strong>{meta.example}</strong>
+            </p>
+          )
+        }
+      </div>
+      <dl class="complexity" aria-label="Complexity">
+        <div><dt>Best</dt><dd>{meta.complexity.best}</dd></div>
+        <div><dt>Average</dt><dd>{meta.complexity.average}</dd></div>
+        <div><dt>Worst</dt><dd>{meta.complexity.worst}</dd></div>
+        <div><dt>Space</dt><dd>{meta.complexity.space}</dd></div>
+      </dl>
+    </header>
+
+    <div class="player-host">
+      <Player client:only="react" slug={meta.slug} code={code} thumb={thumb} />
+      <noscript><p>The interactive player needs JavaScript. The explanation below still works.</p></noscript>
+    </div>
+
+    <div class="prose-wrap">
+      <div class="prose">{Content && <Content />}</div>
+      <aside class="related">
+        <section>
+          <h2>{t.catalog.properties}</h2>
+          <ul class="props">{meta.properties.map((p) => <li>{p}</li>)}</ul>
+        </section>
+        {
+          meta.prerequisites.length > 0 && (
+            <section>
+              <h2>{t.catalog.prerequisites}</h2>
+              <ul>
+                {meta.prerequisites.map((p) => (
+                  <li>
+                    <a href={`/algorithms/${p}/`}>{byslug(p)?.title ?? p}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          meta.related.length > 0 && (
+            <section>
+              <h2>{t.catalog.related}</h2>
+              <ul>
+                {meta.related.map((p) => (
+                  <li>
+                    <a href={`/algorithms/${p}/`}>{byslug(p)?.title ?? p}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {meta.race && (
+          <section>
+            <h2>{t.catalog.raceIt}</h2>
+            <p>
+              <a href={`/compare/?kind=${meta.race}&lanes=${meta.slug}`}>{t.catalog.raceLink(meta.title)}</a>
+            </p>
+          </section>
+        )}
+      </aside>
+    </div>
+  </article>
+</Base>

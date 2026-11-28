@@ -1,0 +1,46 @@
+---
+slug: quick-sort
+description: Watch quicksort pick a pivot, partition the array around it and recurse. Step by step in 3D, with synced code in five languages.
+---
+
+## Intuition
+
+Imagine sorting a class by height. Pick one student — the **pivot** — and tell everyone shorter to stand on their left and everyone taller on their right. The pivot is now standing exactly where they belong in the final line. Repeat the trick independently on the left group and the right group, and the whole line sorts itself.
+
+## How it works
+
+1. **Choose a pivot** from the current range and move it to the end, out of the way. <a data-seek="step:2">See the first pivot</a>.
+2. **Partition**: walk `j` across the range. Keep a boundary `i`; every value smaller than the pivot is swapped to position `i` and the boundary moves right.
+3. **Place the pivot** at `i`. Everything left of it is smaller, everything right is larger or equal — the pivot is final and rises back to the top row in the visualization.
+4. **Recurse** on the left part and the right part. Each recursion level sinks one layer deeper, so you can literally see the call tree.
+
+<a data-seek="phase:1">Jump to the first partition</a> and use **Step over** (`Shift+→`) to skip a whole partition at once.
+
+## Complexity, and why
+
+| Case | Time | Why |
+|---|---|---|
+| Best | O(n log n) | Pivots split ranges in half → log n levels, each doing O(n) comparisons. |
+| Average | O(n log n) | Random-ish pivots split well enough on average. |
+| Worst | O(n²) | A bad pivot (e.g. *last element* on sorted input) peels off one element per level. |
+| Space | O(log n) | Recursion depth (O(n) in the worst case). |
+
+Try it: set **Input pattern → Sorted** and **Pivot → Last element**, and watch the layers stack all the way down. Then switch to **Median of three** and see the depth collapse.
+
+## When to use it, and when not
+
+- **Use it:** The default general-purpose in-memory sort in many standard libraries (often as introsort, which falls back to heap sort in bad cases).
+- **Use it:** Excellent cache behaviour and tiny constant factors.
+- **Skip it:** You need a **stable** sort (equal keys keep their order) — use merge sort.
+- **Skip it:** You need a hard worst-case guarantee — use heap sort or merge sort.
+
+## Pitfalls & interview tips
+
+- Off-by-one errors in the partition loop are the classic bug: `j` runs from `lo` to `hi − 1`, the pivot sits at `hi`.
+- Mention pivot strategy trade-offs: median-of-three or random pivots make the O(n²) case vanishingly unlikely.
+- Many duplicates? A three-way partition (Dutch national flag) avoids degenerate behaviour.
+- Recurse into the **smaller** side first (and loop on the larger) to cap stack depth at O(log n).
+
+## Related
+
+Quicksort and [merge sort](/algorithms/merge-sort/) are both divide and conquer: quicksort does its work **before** recursing (partition), merge sort does it **after** (merge). Race them on the [compare page](/compare/?kind=sorting).
