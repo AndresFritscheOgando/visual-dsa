@@ -12,3 +12,6 @@ playwright-report
 test-stills
 brag-output*/
 .tmp-og
+
+.vercel
+.env*
