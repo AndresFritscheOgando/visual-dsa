@@ -48,8 +48,11 @@ pnpm build && pnpm test:e2e
    sections: _Intuition → How it works → Complexity, and why → When to use it — and
    when not → Pitfalls & interview tips → Related_. Use
    `<a data-seek="phase:N">` / `<a data-seek="step:N">` to link to moments.
-5. **Thumbnail**: `pnpm build && pnpm preview`, then
-   `BASE_URL=http://localhost:4321 pnpm thumbnails <slug>`.
+5. **Thumbnail and preview card**: `pnpm build && pnpm preview`, then
+   `BASE_URL=http://localhost:4321 pnpm thumbnails <slug>` (the catalog clip and poster) and
+   `BASE_URL=http://localhost:4321 pnpm og <slug>` (the 1200×630 link preview card in
+   `public/og/`, which the launch tests require for every page). Run `pnpm og site` too, since
+   the site card shows the algorithm count.
 6. **Run the gates**: `pnpm lint && pnpm typecheck && pnpm test && pnpm test:snippets`.
    The unit suite automatically checks metadata, anchors in all five languages,
    determinism and (for sorting) the "done never moves" invariant; add your own

@@ -6,6 +6,14 @@ export const en = {
   themeToggle: "Switch between light and dark theme",
   footer: "Free and open source. Code MIT, content CC BY 4.0.",
   footerLink: "About and contributing",
+  repoUrl: "https://github.com/AndresFritscheOgando/visual-dsa",
+  repoLink: "Source on GitHub",
+  notFound: {
+    title: "Page not found",
+    body: "This page doesn't exist, or it moved. Every algorithm is still in the catalog.",
+    cta: "Browse the algorithms",
+    home: "Go to the home page",
+  },
   player: {
     play: "Play",
     pause: "Pause",

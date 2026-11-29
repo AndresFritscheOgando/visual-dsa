@@ -10,3 +10,5 @@ playwright-report
 .tmp-thumbs
 .tmp-*.log
 test-stills
+brag-output*/
+.tmp-og

@@ -13,10 +13,28 @@ interface Props {
   title: string;
   description: string;
   bare?: boolean;
+  /** Preview card image under public/, e.g. "/og/bfs.jpg". Defaults to the site card. */
+  image?: string;
+  /** Alt text for the preview card image. */
+  imageAlt?: string;
+  /** Keep this page out of search results (embeds). */
+  noindex?: boolean;
+  /** Canonical path when this page duplicates another one. */
+  canonical?: string;
 }
-const { title, description, bare = false } = Astro.props;
+const {
+  title,
+  description,
+  bare = false,
+  image = "/og/site.jpg",
+  imageAlt = `${t.siteName}: ${t.tagline}`,
+  noindex = false,
+  canonical,
+} = Astro.props;
 const fullTitle = title === t.siteName ? `${t.siteName}: ${t.tagline}` : `${title} | ${t.siteName}`;
 const path = Astro.url.pathname;
+const pageUrl = new URL(canonical ?? path, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
 ---
 
 <!doctype html>
@@ -29,8 +47,21 @@ const path = Astro.url.pathname;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.siteName} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline>
       // Saved choice wins; otherwise follow the OS until the user picks one.
       try {
@@ -82,6 +113,7 @@ const path = Astro.url.pathname;
         <footer class="site-footer">
           <p>{t.footer}</p>
           <a href="/about/">{t.footerLink}</a>
+          <a href={t.repoUrl} rel="noopener">{t.repoLink}</a>
         </footer>
       )
     }

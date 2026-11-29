@@ -25,7 +25,12 @@ const byslug = (s: string) => getModule(s)?.meta;
 const thumb = `/thumbs/${meta.slug}.webm`;
 ---
 
-<Base title={meta.title} description={entry?.data.description ?? meta.summary}>
+<Base
+  title={meta.title}
+  description={entry?.data.description ?? meta.summary}
+  image={`/og/${meta.slug}.jpg`}
+  imageAlt={`${meta.title}, visualized in 3D on visual-dsa`}
+>
   <article class="algo-page">
     <header class="algo-head">
       <nav class="crumbs" aria-label="Breadcrumb">

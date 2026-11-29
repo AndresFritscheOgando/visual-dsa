@@ -10,7 +10,9 @@
       "!src/algorithms/**/code",
       "!test-results",
       "!playwright-report",
-      "!.vercel"
+      "!.vercel",
+      "!brag-output*",
+      "!.tmp-*"
     ]
   },
   "formatter": {

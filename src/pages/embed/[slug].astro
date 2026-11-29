@@ -11,6 +11,14 @@ const { slug } = Astro.params;
 const meta = getModule(slug!)!.meta;
 ---
 
-<Base title={meta.title} description={meta.summary} bare>
+<Base
+  title={meta.title}
+  description={meta.summary}
+  bare
+  noindex
+  canonical={`/algorithms/${meta.slug}/`}
+  image={`/og/${meta.slug}.jpg`}
+  imageAlt={`${meta.title}, visualized in 3D on visual-dsa`}
+>
   <Player client:only="react" slug={meta.slug} code={codeFor(meta.slug)} embed />
 </Base>

@@ -1,0 +1,14 @@
+---
+import { t } from "../i18n/en";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title={t.notFound.title} description={t.notFound.body} noindex>
+  <article class="prose-page prose">
+    <h1>{t.notFound.title}</h1>
+    <p>{t.notFound.body}</p>
+    <p>
+      <a href="/algorithms/">{t.notFound.cta}</a> · <a href="/">{t.notFound.home}</a>
+    </p>
+  </article>
+</Base>
