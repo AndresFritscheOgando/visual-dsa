@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://visual-dsa.vercel.app",
+  site: "https://visual-dsa-3d.vercel.app",
   output: "static",
   integrations: [
     react(),

@@ -1,6 +1,8 @@
 # visual-dsa
 
-**See algorithms think.** A free, open-source library of cinematic, interactive 3D
+**See algorithms think.** Live at **[visual-dsa-3d.vercel.app](https://visual-dsa-3d.vercel.app)**.
+
+A free, open-source library of cinematic, interactive 3D
 visualizations of data structures and algorithms, for CS students and anyone
 preparing for technical interviews.
 
