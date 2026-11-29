@@ -1,12 +1,17 @@
 import { defineConfig } from "@playwright/test";
 
 const PORT = 4329;
+// CI runners have few cores and render WebGL in software (SwiftShader): two workers
+// starve each other's render loops, so CI runs one at a time with more headroom.
+const CI = !!process.env.CI;
 
 export default defineConfig({
   testDir: "tests/e2e",
-  timeout: 60_000,
+  timeout: CI ? 150_000 : 60_000,
+  expect: { timeout: CI ? 15_000 : 5_000 },
+  retries: CI ? 1 : 0,
   fullyParallel: false,
-  workers: 2,
+  workers: CI ? 1 : 2,
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL: `http://localhost:${PORT}`,

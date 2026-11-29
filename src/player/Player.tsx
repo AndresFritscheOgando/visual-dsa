@@ -137,6 +137,11 @@ export default function Player({ slug, code, thumb, embed: embedProp = false }: 
   const root = useRef<HTMLDivElement>(null);
   const anchor = useCallback(() => root.current, []);
   useSeekLinks(store, anchor);
+  // Effects run in order, so this one runs after the keyboard and seek-link listeners are
+  // attached. The canvas can appear before that on a slow device; tests wait for this mark.
+  useEffect(() => {
+    root.current?.setAttribute("data-ready", "");
+  }, []);
 
   // URL state (shareable runs).
   const camera = useStore(store, (st) => st.camera);

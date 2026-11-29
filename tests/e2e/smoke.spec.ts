@@ -42,6 +42,8 @@ for (const slug of SLUGS) {
     await expect(page.locator(".prose h2").first()).toBeVisible();
 
     expect(await stepNumber(page)).toBe(1);
+    // Keys pressed before the player's listeners attach would be lost.
+    await expect(page.locator(".player[data-ready]")).toBeAttached();
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("ArrowRight");
     await expect.poll(() => stepNumber(page)).toBe(3);
@@ -132,7 +134,10 @@ test("compare page races four lanes", async ({ page }) => {
   await expect(page.locator(".lane")).toHaveCount(4);
   await page.getByLabel("Speed").selectOption("8");
   await page.getByRole("button", { name: "Start race" }).click();
-  await expect(page.getByRole("region", { name: "Results" })).toBeVisible({ timeout: 40_000 });
+  // Four lanes render at once; CI draws them in software, so give it room.
+  await expect(page.getByRole("region", { name: "Results" })).toBeVisible({
+    timeout: process.env.CI ? 100_000 : 40_000,
+  });
   await expect(page.locator(".place-pill")).toHaveCount(4);
 });
 
