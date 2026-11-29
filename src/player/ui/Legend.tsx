@@ -14,7 +14,7 @@ import {
 } from "../../engine/types";
 import { t as s } from "../../i18n/en";
 import { usePlayer } from "../store";
-import { STATE_LIST, STATE_STYLE } from "../theme";
+import { STATE_LIST, STATE_STYLE, stateHex } from "../theme";
 
 const CELL_STATE: Partial<Record<number, VisualState>> = {
   [CELL.frontier]: "frontier",
@@ -87,11 +87,12 @@ export function Legend() {
   const trace = usePlayer((st) => st.trace);
   const states = useMemo(() => usedStates(trace), [trace]);
   const grid = trace.stage === "grid";
+  const theme = usePlayer((st) => st.theme);
   return (
     <ul className="legend" aria-label={s.player.legend}>
       {states.map((st) => (
         <li key={st}>
-          <i style={{ background: STATE_STYLE[st].color }} className={`cue-${st}`} />
+          <i style={{ background: stateHex(st, theme) }} className={`cue-${st}`} />
           {(grid && GRID_LABELS[st]) || STATE_STYLE[st].label}
         </li>
       ))}

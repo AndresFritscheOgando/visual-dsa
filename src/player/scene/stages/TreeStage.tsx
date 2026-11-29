@@ -18,7 +18,7 @@ import { ease } from "../../../engine/timeline";
 import type { Trace, TreeNodeSnap, TreeSnapshot, TreeStatic } from "../../../engine/types";
 import { createGlowMaterial } from "../../glowMaterial";
 import { currentStep, usePlayer, usePlayerStore } from "../../store";
-import { SCENE_THEME, STATE_STYLE, stateColor } from "../../theme";
+import { SCENE_THEME, STATE_STYLE, stateColor, stateHex } from "../../theme";
 import { BoundsAcc, useStageFrame } from "../frame";
 
 const FONT = "/fonts/geist-600.woff";
@@ -96,7 +96,7 @@ export function TreeStage({ trace }: { trace: Trace<TreeSnapshot, TreeStatic> })
     return m;
   }, [trace]);
 
-  const material = useMemo(() => createGlowMaterial({ roughness: 0.32 }), []);
+  const material = useMemo(() => createGlowMaterial(), []);
   const nodes = useMemo(() => {
     const g = new SphereGeometry(R, 32, 20);
     g.setAttribute("aGlow", new InstancedBufferAttribute(new Float32Array(cap), 1));
@@ -187,7 +187,7 @@ export function TreeStage({ trace }: { trace: Trace<TreeSnapshot, TreeStatic> })
       obj.scale.setScalar(Math.max(0.0001, vis * (ya.scale + (yb.scale - ya.scale) * f)));
       obj.updateMatrix();
       nodes.setMatrixAt(id, obj.matrix);
-      c.copy(stateColor(stA)).lerp(stateColor(stB), f);
+      c.copy(stateColor(stA, theme)).lerp(stateColor(stB, theme), f);
       nodes.setColorAt(id, c);
       glow.setX(id, ya.glow + (yb.glow - ya.glow) * f);
       acc.add(x, y, 0, 1.2);
@@ -356,7 +356,7 @@ export function TreeStage({ trace }: { trace: Trace<TreeSnapshot, TreeStatic> })
               <Text
                 font={FONT}
                 fontSize={0.44}
-                color={hot ? STATE_STYLE[n.state].color : text}
+                color={hot ? stateHex(n.state, theme) : text}
                 outlineWidth={0.03}
                 outlineColor={theme === "dark" ? "#05070c" : "#e9edf4"}
                 anchorX="center"
@@ -371,8 +371,8 @@ export function TreeStage({ trace }: { trace: Trace<TreeSnapshot, TreeStatic> })
         <mesh ref={probeMesh}>
           <sphereGeometry args={[0.48, 24, 16]} />
           <meshStandardMaterial
-            color={STATE_STYLE.moving.color}
-            emissive={STATE_STYLE.moving.color}
+            color={stateHex("moving", theme)}
+            emissive={stateHex("moving", theme)}
             emissiveIntensity={1.4}
             toneMapped
           />

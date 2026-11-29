@@ -36,7 +36,7 @@ export default function Hero() {
   if (!webgl) return <div className="hero-fallback" />;
   return (
     <PlayerContext.Provider value={store}>
-      <Scene trace={trace} hero />
+      <Scene trace={trace} family="pathfinding" hero />
     </PlayerContext.Provider>
   );
 }

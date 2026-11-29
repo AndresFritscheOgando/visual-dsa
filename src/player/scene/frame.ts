@@ -14,6 +14,8 @@ export interface StageFrame {
   focusPoint: Vector3;
   /** Preferred camera elevation in radians (stages lying flat want a higher view). */
   elevation?: number;
+  /** World height the elements stand on, when it isn't simply the bottom of `bounds`. */
+  floorY?: number;
   /** Set by the stage when it has written at least once. */
   ready: boolean;
 }

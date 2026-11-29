@@ -188,7 +188,9 @@ export default function Player({ slug, code, thumb, embed: embedProp = false }: 
     return (
       <PlayerContext.Provider value={store}>
         <div className="player embed">
-          <div className="viewport">{webgl && <Scene trace={trace} captionBand={false} />}</div>
+          <div className="viewport">
+            {webgl && <Scene trace={trace} family={mod.meta.family} captionBand={false} />}
+          </div>
         </div>
       </PlayerContext.Provider>
     );
@@ -201,7 +203,7 @@ export default function Player({ slug, code, thumb, embed: embedProp = false }: 
           <div className={`viewport${editing ? " editing" : ""}`}>
             {webgl ? (
               <GridEditContext.Provider value={gridEdit}>
-                <Scene trace={trace} />
+                <Scene trace={trace} family={mod.meta.family} />
               </GridEditContext.Provider>
             ) : (
               <div className="fallback">

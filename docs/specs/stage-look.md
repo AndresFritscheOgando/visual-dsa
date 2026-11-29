@@ -1,6 +1,6 @@
 # visual-dsa — Stage look: satin elements on a studio cove
 
-Status: approved (grilling session, 2026-11-28) · not started
+Status: approved (grilling session, 2026-11-28) · built, awaiting stills review
 Builds on [visual-dsa-v1.md](./visual-dsa-v1.md) §2.6 (visual language) and §4.1
 (graphics contract). Where this spec and v1 disagree about how a stage looks, this spec
 wins. Stages added by [visual-dsa-v1.1.md](./visual-dsa-v1.1.md) inherit it.
@@ -75,18 +75,18 @@ Terms follow [GLOSSARY.md](../../GLOSSARY.md).
 
 ## 6. Acceptance criteria
 
-- [ ] Elements are satin with the larger bevel. The rim light no longer tints side faces.
-- [ ] Every state has a light and a dark value, the Legend follows the theme, and the
+- [x] Elements are satin with the larger bevel. The rim light no longer tints side faces.
+- [x] Every state has a light and a dark value, the Legend follows the theme, and the
       3:1 contrast test passes.
-- [ ] Value labels have their colour and contrast set per theme.
-- [ ] The cove replaces the grid in both themes. The light theme shows no grey cast,
+- [x] Value labels have their colour and contrast set per theme.
+- [x] The cove replaces the grid in both themes. The light theme shows no grey cast,
       and the dark theme is deep navy rather than black.
-- [ ] Contact shadows appear on medium and high quality and are absent on low.
+- [x] Contact shadows appear on medium and high quality and are absent on low.
 - [ ] Family tints are applied to the cove and rim light, and the user has approved
       the 10-hue palette.
-- [ ] The caption fade matches the backdrop.
-- [ ] **Review stills:** fixed-seed captures of the 4 stages (array, grid, graph, tree)
-      × 2 themes × `low` and `high` quality, side by side with the current look. The
+- [x] The caption fade matches the backdrop.
+- [ ] **Review stills:** fixed-seed captures of the 8 stages (array, grid, graph, tree,
+      table, string, linked, bucket; `scripts/stage-stills.mjs`) × 2 themes × `low` and `high` quality, side by side with the current look. The
       user has approved them.
 - [ ] Only after that approval: the catalog clips and posters in `public/thumbs/` are
       re-recorded.

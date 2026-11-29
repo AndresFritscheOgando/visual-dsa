@@ -9,12 +9,11 @@ import {
   type Mesh,
   Object3D,
 } from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { ease } from "../../../engine/timeline";
 import type { BucketSnapshot, BucketStatic, BucketTableSnap, Trace } from "../../../engine/types";
-import { createGlowMaterial } from "../../glowMaterial";
+import { bevelBox, createGlowMaterial } from "../../glowMaterial";
 import { currentStep, usePlayer, usePlayerStore } from "../../store";
-import { SCENE_THEME, STATE_STYLE, stateColor } from "../../theme";
+import { SCENE_THEME, STATE_STYLE, stateColor, stateHex } from "../../theme";
 import { BoundsAcc, useStageFrame } from "../frame";
 
 const FONT = "/fonts/geist-600.woff";
@@ -64,9 +63,9 @@ export function BucketStage({ trace }: { trace: Trace<BucketSnapshot, BucketStat
     return [col * colPitch, ((rows - 1) / 2 - row) * ROW];
   };
 
-  const material = useMemo(() => createGlowMaterial({ roughness: 0.38 }), []);
+  const material = useMemo(() => createGlowMaterial({ bevel: true }), []);
   const buckets = useMemo(() => {
-    const g = new RoundedBoxGeometry(1.0, 1.0, 0.45, 3, 0.1);
+    const g = bevelBox(1.0, 1.0, 0.45);
     g.setAttribute("aGlow", new InstancedBufferAttribute(new Float32Array(base.total), 1));
     const m = new InstancedMesh(g, material, base.total);
     m.instanceColor = new InstancedBufferAttribute(new Float32Array(base.total * 3), 3);
@@ -74,7 +73,7 @@ export function BucketStage({ trace }: { trace: Trace<BucketSnapshot, BucketStat
     return m;
   }, [base, material]);
   const entries = useMemo(() => {
-    const g = new RoundedBoxGeometry(ENTRY_W, 1.0, 0.45, 3, 0.1);
+    const g = bevelBox(ENTRY_W, 1.0, 0.45);
     g.setAttribute("aGlow", new InstancedBufferAttribute(new Float32Array(nE), 1));
     const m = new InstancedMesh(g, material, nE);
     m.instanceColor = new InstancedBufferAttribute(new Float32Array(nE * 3), 3);
@@ -169,7 +168,7 @@ export function BucketStage({ trace }: { trace: Trace<BucketSnapshot, BucketStat
         obj.scale.setScalar(o[3] * lerp(ya.scale, yb.scale, f));
         obj.updateMatrix();
         buckets.setMatrixAt(i, obj.matrix);
-        c.copy(stateColor(stA)).lerp(stateColor(stB), f);
+        c.copy(stateColor(stA, theme)).lerp(stateColor(stB, theme), f);
         buckets.setColorAt(i, c);
         bg.setX(i, lerp(ya.glow, yb.glow, f));
         if (lab) {
@@ -231,7 +230,7 @@ export function BucketStage({ trace }: { trace: Trace<BucketSnapshot, BucketStat
       obj.scale.setScalar(Math.max(0.0001, vis * lerp(ya.scale, yb.scale, f)));
       obj.updateMatrix();
       entries.setMatrixAt(id, obj.matrix);
-      c.copy(stateColor(e0.state)).lerp(stateColor(e1.state), f);
+      c.copy(stateColor(e0.state, theme)).lerp(stateColor(e1.state, theme), f);
       entries.setColorAt(id, c);
       eg.setX(id, lerp(ya.glow, yb.glow, f));
       if (lab) {
@@ -381,8 +380,8 @@ export function BucketStage({ trace }: { trace: Trace<BucketSnapshot, BucketStat
         <mesh>
           <boxGeometry args={[ENTRY_W, 0.9, 0.35]} />
           <meshStandardMaterial
-            color={STATE_STYLE.moving.color}
-            emissive={STATE_STYLE.moving.color}
+            color={stateHex("moving", theme)}
+            emissive={stateHex("moving", theme)}
             emissiveIntensity={1.4}
             toneMapped={false}
           />
@@ -390,7 +389,7 @@ export function BucketStage({ trace }: { trace: Trace<BucketSnapshot, BucketStat
         <Text
           font={FONT}
           fontSize={0.38}
-          color="#05070c"
+          color={SCENE_THEME[theme].onState}
           anchorX="center"
           anchorY="middle"
           position={[0, 0, 0.2]}

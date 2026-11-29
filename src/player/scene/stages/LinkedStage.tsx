@@ -13,12 +13,11 @@ import {
   Quaternion,
   Vector3,
 } from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { ease } from "../../../engine/timeline";
 import type { LinkedNodeSnap, LinkedSnapshot, LinkedStatic, Trace } from "../../../engine/types";
-import { createGlowMaterial } from "../../glowMaterial";
+import { bevelBox, createGlowMaterial } from "../../glowMaterial";
 import { currentStep, usePlayer, usePlayerStore } from "../../store";
-import { SCENE_THEME, STATE_STYLE, stateColor } from "../../theme";
+import { SCENE_THEME, STATE_STYLE, stateColor, stateHex } from "../../theme";
 import { BoundsAcc, useStageFrame } from "../frame";
 
 const FONT = "/fonts/geist-600.woff";
@@ -67,15 +66,16 @@ export function LinkedStage({ trace }: { trace: Trace<LinkedSnapshot, LinkedStat
   const perNode = st.doubly ? 2 : 1;
   const nArrows = cap * perNode + slots;
 
-  const material = useMemo(() => createGlowMaterial({ roughness: 0.36 }), []);
+  const material = useMemo(() => createGlowMaterial(), []);
+  const boxMaterial = useMemo(() => createGlowMaterial({ bevel: true }), []);
   const nodes = useMemo(() => {
-    const g = new RoundedBoxGeometry(NODE_W, NODE_H, 0.5, 3, 0.1);
+    const g = bevelBox(NODE_W, NODE_H, 0.5);
     g.setAttribute("aGlow", new InstancedBufferAttribute(new Float32Array(cap), 1));
-    const m = new InstancedMesh(g, material, cap);
+    const m = new InstancedMesh(g, boxMaterial, cap);
     m.instanceColor = new InstancedBufferAttribute(new Float32Array(cap * 3), 3);
     m.frustumCulled = false;
     return m;
-  }, [cap, material]);
+  }, [cap, boxMaterial]);
   const segs = useMemo(() => {
     const g = new CylinderGeometry(0.05, 0.05, 1, 6, 1);
     g.setAttribute("aGlow", new InstancedBufferAttribute(new Float32Array(nArrows * SEG), 1));
@@ -94,13 +94,13 @@ export function LinkedStage({ trace }: { trace: Trace<LinkedSnapshot, LinkedStat
   }, [nArrows, material]);
   const buckets = useMemo(() => {
     if (!slots) return null;
-    const g = new RoundedBoxGeometry(1.5, 1.0, 0.4, 3, 0.1);
+    const g = bevelBox(1.5, 1.0, 0.4);
     g.setAttribute("aGlow", new InstancedBufferAttribute(new Float32Array(slots), 1));
-    const m = new InstancedMesh(g, material, slots);
+    const m = new InstancedMesh(g, boxMaterial, slots);
     m.instanceColor = new InstancedBufferAttribute(new Float32Array(slots * 3), 3);
     m.frustumCulled = false;
     return m;
-  }, [slots, material]);
+  }, [slots, boxMaterial]);
   const ground = useMemo(() => new MeshStandardMaterial({ color: "#8792ab", roughness: 0.6 }), []);
   useEffect(() => {
     ground.color.set(SCENE_THEME[theme].dim);
@@ -185,7 +185,7 @@ export function LinkedStage({ trace }: { trace: Trace<LinkedSnapshot, LinkedStat
       obj.scale.setScalar(Math.max(0.0001, vis * lerp(ya.scale, yb.scale, f)));
       obj.updateMatrix();
       nodes.setMatrixAt(id, obj.matrix);
-      c.copy(stateColor(p0.state)).lerp(stateColor(p1.state), f);
+      c.copy(stateColor(p0.state, theme)).lerp(stateColor(p1.state, theme), f);
       nodes.setColorAt(id, c);
       ng.setX(id, lerp(ya.glow, yb.glow, f));
       const lab = labelRefs.current[id];
@@ -217,8 +217,8 @@ export function LinkedStage({ trace }: { trace: Trace<LinkedSnapshot, LinkedStat
         obj.scale.setScalar(1);
         obj.updateMatrix();
         buckets.setMatrixAt(k, obj.matrix);
-        c.copy(stateColor(ba?.state ?? "idle"))
-          .lerp(stateColor(bb?.state ?? "idle"), f)
+        c.copy(stateColor(ba?.state ?? "idle", theme))
+          .lerp(stateColor(bb?.state ?? "idle", theme), f)
           .multiplyScalar(lerp(fa, fb, f));
         buckets.setColorAt(k, c);
         bg.setX(k, lerp(sa.glow, sb.glow, f));
@@ -278,7 +278,7 @@ export function LinkedStage({ trace }: { trace: Trace<LinkedSnapshot, LinkedStat
       const p1: V2 = [(p0[0] + p2[0]) / 2 - dy * seg * bend, (p0[1] + p2[1]) / 2 + dx * seg * bend];
       const zz = kind === "next" ? 0.12 : kind === "prev" ? -0.05 : 0.05;
       const changing = ta !== tb;
-      c.copy(changing ? stateColor("moving") : hot ? stateColor("active") : idle);
+      c.copy(changing ? stateColor("moving", theme) : hot ? stateColor("active", theme) : idle);
       const gl = changing ? STATE_STYLE.moving.glow : hot ? 0.9 : 0;
       let prev: V2 = p0;
       for (let s = 1; s <= SEG; s++) {
@@ -418,7 +418,7 @@ export function LinkedStage({ trace }: { trace: Trace<LinkedSnapshot, LinkedStat
   const pointerColor = (label: string) => {
     for (const s of trace.steps) {
       const p = s.state.pointers.find((x) => x.label === label);
-      if (p) return STATE_STYLE[p.state].color;
+      if (p) return stateHex(p.state, theme);
     }
     return text;
   };

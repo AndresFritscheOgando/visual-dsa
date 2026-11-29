@@ -2,7 +2,6 @@ import { Text } from "@react-three/drei";
 import { type ThreeEvent, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { Color, InstancedBufferAttribute, InstancedMesh, Object3D } from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { GridInput } from "../../../engine/module";
 import { ease } from "../../../engine/timeline";
 import {
@@ -12,7 +11,7 @@ import {
   type Trace,
   type VisualState,
 } from "../../../engine/types";
-import { createGlowMaterial } from "../../glowMaterial";
+import { bevelBox, createGlowMaterial } from "../../glowMaterial";
 import { useGridEdit } from "../../gridEdit";
 import { usePlayer, usePlayerStore } from "../../store";
 import { SCENE_THEME, STATE_STYLE, stateColor } from "../../theme";
@@ -32,12 +31,12 @@ interface CellLook {
 function looks(theme: "dark" | "light"): Record<number, CellLook> {
   const st = (s: VisualState, h: number, g?: number): CellLook => ({
     h,
-    color: stateColor(s),
+    color: stateColor(s, theme),
     glow: g ?? STATE_STYLE[s].glow,
   });
   return {
-    [CELL.empty]: { h: 0.08, color: new Color(theme === "dark" ? "#0e131d" : "#dfe5ee"), glow: 0 },
-    [CELL.wall]: { h: 1.15, color: new Color(theme === "dark" ? "#5a6886" : "#6f7b91"), glow: 0 },
+    [CELL.empty]: { h: 0.08, color: new Color(theme === "dark" ? "#1a2337" : "#d5dce8"), glow: 0 },
+    [CELL.wall]: { h: 1.15, color: new Color(theme === "dark" ? "#66749a" : "#5d6983"), glow: 0 },
     [CELL.frontier]: st("frontier", 0.3, 0.9),
     [CELL.visited]: st("visited", 0.14, 0.25),
     [CELL.current]: st("special", 0.75),
@@ -56,10 +55,9 @@ export function GridStage({ trace }: { trace: Trace<GridSnapshot, GridStatic> })
   const n = rows * cols;
   const LOOK = useMemo(() => looks(theme), [theme]);
 
-  const material = useMemo(() => createGlowMaterial({ roughness: 0.55 }), []);
+  const material = useMemo(() => createGlowMaterial({ bevel: true }), []);
   const mesh = useMemo(() => {
-    const g = new RoundedBoxGeometry(1, 1, 1, 2, 0.06);
-    g.translate(0, 0.5, 0);
+    const g = bevelBox(1, 1, 1, 3, [0, 0.5, 0]);
     g.setAttribute("aGlow", new InstancedBufferAttribute(new Float32Array(n), 1));
     const m = new InstancedMesh(g, material, n);
     m.instanceColor = new InstancedBufferAttribute(new Float32Array(n * 3), 3);
@@ -251,7 +249,7 @@ export function GridStage({ trace }: { trace: Trace<GridSnapshot, GridStatic> })
     };
   }, []);
 
-  const dark = SCENE_THEME[theme].background;
+  const dark = SCENE_THEME[theme].onState;
   return (
     <group>
       <primitive object={mesh} onPointerDown={onDown} onPointerMove={onMove} />

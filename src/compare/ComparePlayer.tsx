@@ -60,7 +60,7 @@ export default function ComparePlayer() {
                 seed: values.seed,
               }
             : { space: "grid", size: values.gsize, maze: values.maze, seed: values.seed };
-        return { slug, title: mod.meta.title, trace: mod.build(v) };
+        return { slug, title: mod.meta.title, family: mod.meta.family, trace: mod.build(v) };
       }),
     [lanes, values, kind],
   );
@@ -348,7 +348,9 @@ export default function ComparePlayer() {
                 done={T >= finals[i]}
               />
               <div className="viewport lane-view">
-                {webgl && <Scene trace={x.trace} drift={false} captionBand={false} />}
+                {webgl && (
+                  <Scene trace={x.trace} family={x.family} drift={false} captionBand={false} />
+                )}
               </div>
               <LaneCaption />
             </div>

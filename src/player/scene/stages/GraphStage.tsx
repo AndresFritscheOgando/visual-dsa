@@ -17,7 +17,7 @@ import { ease } from "../../../engine/timeline";
 import type { GraphSnapshot, GraphStatic, Trace } from "../../../engine/types";
 import { createGlowMaterial } from "../../glowMaterial";
 import { currentStep, usePlayer, usePlayerStore } from "../../store";
-import { SCENE_THEME, STATE_STYLE, stateColor } from "../../theme";
+import { SCENE_THEME, STATE_STYLE, stateColor, stateHex } from "../../theme";
 import { BoundsAcc, useStageFrame } from "../frame";
 
 const FONT = "/fonts/geist-600.woff";
@@ -50,7 +50,7 @@ export function GraphStage({ trace }: { trace: Trace<GraphSnapshot, GraphStatic>
   const text = SCENE_THEME[theme].text;
   const dim = SCENE_THEME[theme].dim;
 
-  const material = useMemo(() => createGlowMaterial({ roughness: 0.35 }), []);
+  const material = useMemo(() => createGlowMaterial(), []);
   const nodes = useMemo(() => {
     const g = new SphereGeometry(R, 32, 20);
     g.setAttribute("aGlow", new InstancedBufferAttribute(new Float32Array(nN), 1));
@@ -128,7 +128,7 @@ export function GraphStage({ trace }: { trace: Trace<GraphSnapshot, GraphStatic>
       obj.quaternion.identity();
       obj.updateMatrix();
       nodes.setMatrixAt(i, obj.matrix);
-      c.copy(stateColor(A.nodes[i].state)).lerp(stateColor(B.nodes[i].state), f);
+      c.copy(stateColor(A.nodes[i].state, theme)).lerp(stateColor(B.nodes[i].state, theme), f);
       nodes.setColorAt(i, c);
       ng.setX(i, sa.glow + (sb.glow - sa.glow) * f);
       acc.add(x, y, 0, 1.4);
@@ -150,8 +150,8 @@ export function GraphStage({ trace }: { trace: Trace<GraphSnapshot, GraphStatic>
       const dir = v.normalize();
       q.setFromUnitVectors(UP, dir);
       const th = thick(sa) + (thick(sb) - thick(sa)) * f;
-      const ca = sa === "idle" ? idle : stateColor(sa);
-      const cb = sb === "idle" ? idle : stateColor(sb);
+      const ca = sa === "idle" ? idle : stateColor(sa, theme);
+      const cb = sb === "idle" ? idle : stateColor(sb, theme);
       c.copy(ca).lerp(cb, f);
       const ga = sa === "idle" ? 0 : STATE_STYLE[sa].glow * 0.8;
       const gb = sb === "idle" ? 0 : STATE_STYLE[sb].glow * 0.8;
@@ -243,7 +243,7 @@ export function GraphStage({ trace }: { trace: Trace<GraphSnapshot, GraphStatic>
               <Text
                 font={FONT}
                 fontSize={0.3}
-                color={snap.badges[n.id] === "0" ? STATE_STYLE.frontier.color : text}
+                color={snap.badges[n.id] === "0" ? stateHex("frontier", theme) : text}
                 anchorX="center"
                 anchorY="middle"
                 position={[0, 0, 0.01]}
@@ -281,8 +281,8 @@ export function GraphStage({ trace }: { trace: Trace<GraphSnapshot, GraphStatic>
                 <meshStandardMaterial
                   color={
                     snap.output?.includes(n.id)
-                      ? STATE_STYLE.done.color
-                      : STATE_STYLE.frontier.color
+                      ? stateHex("done", theme)
+                      : stateHex("frontier", theme)
                   }
                   roughness={0.45}
                 />
@@ -290,7 +290,7 @@ export function GraphStage({ trace }: { trace: Trace<GraphSnapshot, GraphStatic>
               <Text
                 font={FONT}
                 fontSize={n.label.length > 3 ? 0.28 : 0.36}
-                color="#05070c"
+                color={SCENE_THEME[theme].onState}
                 anchorX="center"
                 anchorY="middle"
                 position={[0, 0, 0.17]}

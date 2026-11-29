@@ -14,12 +14,11 @@ import {
   Quaternion,
   Vector3,
 } from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { ease } from "../../../engine/timeline";
 import type { TableSnapshot, TableStatic, Trace, VisualState } from "../../../engine/types";
-import { createGlowMaterial } from "../../glowMaterial";
+import { bevelBox, createGlowMaterial } from "../../glowMaterial";
 import { currentStep, usePlayer, usePlayerStore } from "../../store";
-import { SCENE_THEME, STATE_STYLE, stateColor } from "../../theme";
+import { SCENE_THEME, STATE_STYLE, stateColor, stateHex, type ThemeName } from "../../theme";
 import { BoundsAcc, useStageFrame } from "../frame";
 
 const FONT = "/fonts/geist-600.woff";
@@ -49,10 +48,9 @@ export function TableStage({ trace }: { trace: Trace<TableSnapshot, TableStatic>
   const cx = (c: number) => (c - (cols - 1) / 2) * P;
   const ry = (r: number) => ((rows - 1) / 2 - r) * P;
 
-  const material = useMemo(() => createGlowMaterial({ roughness: 0.38 }), []);
+  const material = useMemo(() => createGlowMaterial({ bevel: true }), []);
   const cells = useMemo(() => {
-    const g = new RoundedBoxGeometry(1, 1, 1, 3, 0.08);
-    g.translate(0, 0, 0.5);
+    const g = bevelBox(1, 1, 1, 4, [0, 0, 0.5]);
     g.setAttribute("aGlow", new InstancedBufferAttribute(new Float32Array(N), 1));
     const m = new InstancedMesh(g, material, N);
     m.instanceColor = new InstancedBufferAttribute(new Float32Array(N * 3), 3);
@@ -117,8 +115,8 @@ export function TableStage({ trace }: { trace: Trace<TableSnapshot, TableStatic>
       obj.updateMatrix();
       cells.setMatrixAt(i, obj.matrix);
       // Unfilled cells sit darker and flat; they light up as they are written.
-      c.copy(stateColor(A.states[i]))
-        .lerp(stateColor(B.states[i]), f)
+      c.copy(stateColor(A.states[i], theme))
+        .lerp(stateColor(B.states[i], theme), f)
         .multiplyScalar(0.5 + 0.5 * filled);
       cells.setColorAt(i, c);
       glow.setX(i, lerp(sa.glow, sb.glow, f));
@@ -190,12 +188,12 @@ export function TableStage({ trace }: { trace: Trace<TableSnapshot, TableStatic>
   });
 
   const cur = trace.steps[Math.min(trace.steps.length - 1, idx)].state;
-  const headerColor = (s: VisualState) => (s === "idle" ? text : STATE_STYLE[s].color);
+  const headerColor = (s: VisualState) => (s === "idle" ? text : stateHex(s, theme));
   const arrowColor = (gi: number) => {
     const S = gi === 0 ? trace.steps[Math.max(0, idx - 1)].state : cur;
     return S.states.some((x) => x === "done") && S.arrows.length === 1
-      ? STATE_STYLE.done.color
-      : STATE_STYLE.active.color;
+      ? stateHex("done", theme)
+      : stateHex("active", theme);
   };
   const resultY = ry(rows - 1) - 1.9;
 
@@ -314,12 +312,22 @@ export function TableStage({ trace }: { trace: Trace<TableSnapshot, TableStatic>
       >
         {st.resultLabel}
       </Text>
-      <ResultStrip tokens={cur.result} x0={cx(0) + 0.2} y={resultY} />
+      <ResultStrip tokens={cur.result} x0={cx(0) + 0.2} y={resultY} theme={theme} />
     </group>
   );
 }
 
-function ResultStrip({ tokens, x0, y }: { tokens: string[]; x0: number; y: number }) {
+function ResultStrip({
+  tokens,
+  x0,
+  y,
+  theme,
+}: {
+  tokens: string[];
+  x0: number;
+  y: number;
+  theme: ThemeName;
+}) {
   let x = x0;
   return (
     <group>
@@ -332,8 +340,8 @@ function ResultStrip({ tokens, x0, y }: { tokens: string[]; x0: number; y: numbe
             <mesh>
               <boxGeometry args={[w, 0.9, 0.3]} />
               <meshStandardMaterial
-                color={STATE_STYLE.done.color}
-                emissive={STATE_STYLE.done.color}
+                color={stateHex("done", theme)}
+                emissive={stateHex("done", theme)}
                 emissiveIntensity={0.25}
                 roughness={0.45}
               />
@@ -341,7 +349,7 @@ function ResultStrip({ tokens, x0, y }: { tokens: string[]; x0: number; y: numbe
             <Text
               font={FONT}
               fontSize={0.4}
-              color="#05070c"
+              color={SCENE_THEME[theme].onState}
               anchorX="center"
               anchorY="middle"
               position={[0, 0, 0.17]}

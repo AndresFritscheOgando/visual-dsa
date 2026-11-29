@@ -20,6 +20,10 @@
   --header-h: 60px;
   --font: "Geist Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  /* Stage cove, kept equal to SCENE_THEME in src/player/theme.ts (checked by a unit test). */
+  --cove-wall: #0b1020;
+  --cove-floor: #131b2e;
+  --cove-pool: #18213a;
   color-scheme: dark;
 }
 
@@ -41,6 +45,9 @@
   --code-bg: #f6f8fc;
   --hl: rgba(0, 110, 150, 0.12);
   --hl-edge: #006e96;
+  --cove-wall: #e2e7ef;
+  --cove-floor: #e9edf4;
+  --cove-pool: #f4f6fa;
   color-scheme: light;
 }
 
@@ -402,10 +409,13 @@ input[type="range"] {
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
-  background: radial-gradient(120% 90% at 50% 10%, #0f1626 0%, var(--bg) 60%);
-}
-[data-theme="light"] .viewport {
-  background: radial-gradient(120% 90% at 50% 10%, #ffffff 0%, var(--bg) 60%);
+  /* What shows before the stage paints, or without WebGL: the cove, flat. */
+  background: radial-gradient(
+    90% 80% at 50% 45%,
+    var(--cove-pool) 0%,
+    var(--cove-floor) 45%,
+    var(--cove-wall) 100%
+  );
 }
 .viewport.editing {
   border-color: var(--warn);
@@ -430,7 +440,12 @@ input[type="range"] {
   bottom: 0;
   padding: 40px 24px 18px;
   pointer-events: none;
-  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 88%, transparent), transparent);
+  /* Fades into the cove floor, not the page, so the stage has no dark band. */
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--cove-floor) 88%, transparent),
+    transparent
+  );
   text-align: center;
 }
 .phase-label {

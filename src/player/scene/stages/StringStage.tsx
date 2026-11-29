@@ -10,12 +10,11 @@ import {
   type Mesh,
   Object3D,
 } from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { ease } from "../../../engine/timeline";
 import type { StringSnapshot, StringStatic, Trace, VisualState } from "../../../engine/types";
-import { createGlowMaterial } from "../../glowMaterial";
+import { bevelBox, createGlowMaterial } from "../../glowMaterial";
 import { currentStep, usePlayer, usePlayerStore } from "../../store";
-import { SCENE_THEME, STATE_STYLE, stateColor } from "../../theme";
+import { SCENE_THEME, STATE_STYLE, stateColor, stateHex } from "../../theme";
 import { BoundsAcc, useStageFrame } from "../frame";
 
 const FONT = "/fonts/geist-600.woff";
@@ -59,9 +58,9 @@ export function StringStage({ trace }: { trace: Trace<StringSnapshot, StringStat
   }, [n, m, st]);
   const N = rows.length;
 
-  const material = useMemo(() => createGlowMaterial({ roughness: 0.38 }), []);
+  const material = useMemo(() => createGlowMaterial({ bevel: true }), []);
   const tiles = useMemo(() => {
-    const g = new RoundedBoxGeometry(1, 1, 1, 3, 0.08);
+    const g = bevelBox(1, 1, 1, 4);
     g.setAttribute("aGlow", new InstancedBufferAttribute(new Float32Array(N), 1));
     const mesh = new InstancedMesh(g, material, N);
     mesh.instanceColor = new InstancedBufferAttribute(new Float32Array(N * 3), 3);
@@ -135,7 +134,7 @@ export function StringStage({ trace }: { trace: Trace<StringSnapshot, StringStat
       obj.scale.set(TILE * sc, TILE * sc, DEPTH);
       obj.updateMatrix();
       tiles.setMatrixAt(k, obj.matrix);
-      c.copy(stateColor(sA)).lerp(stateColor(sB), f);
+      c.copy(stateColor(sA, theme)).lerp(stateColor(sB, theme), f);
       tiles.setColorAt(k, c);
       glow.setX(k, lerp(ya.glow, yb.glow, f));
       const lab = labelRefs.current[k];
@@ -234,7 +233,7 @@ export function StringStage({ trace }: { trace: Trace<StringSnapshot, StringStat
     if (r.kind === "pattern") return st.pattern?.[r.i] ?? "";
     return cur.aux[r.aux ?? 0]?.values[r.i] ?? "";
   };
-  const color = (s: VisualState) => STATE_STYLE[s].color;
+  const color = (s: VisualState) => stateHex(s, theme);
   const markerColor = (label: string) => {
     for (const s of trace.steps) {
       const mk = s.state.markers.find((x) => x.label === label);

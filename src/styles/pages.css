@@ -51,6 +51,15 @@
 .hero-canvas {
   position: absolute;
   inset: 0 0 0 32%;
+  /* The stage's cove is lighter than the page: feather its left and bottom edges away. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 30%),
+    linear-gradient(to top, transparent 0%, #000 35%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 30%),
+    linear-gradient(to top, transparent 0%, #000 35%);
+  mask-composite: intersect;
 }
 @media (max-width: 900px) {
   .hero-canvas {

@@ -13,12 +13,11 @@ import {
   Object3D,
   SphereGeometry,
 } from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { ease } from "../../../engine/timeline";
 import type { ArraySnapshot, ArrayStatic, Trace, VisualState } from "../../../engine/types";
-import { createGlowMaterial } from "../../glowMaterial";
+import { bevelBox, createGlowMaterial } from "../../glowMaterial";
 import { usePlayer, usePlayerStore } from "../../store";
-import { SCENE_THEME, STATE_STYLE, stateColor } from "../../theme";
+import { SCENE_THEME, STATE_STYLE, stateColor, stateHex, type ThemeName } from "../../theme";
 import { BoundsAcc, useStageFrame } from "../frame";
 
 const FONT = "/fonts/geist-600.woff";
@@ -45,15 +44,15 @@ export function ArrayStage({ trace }: { trace: Trace<ArraySnapshot, ArrayStatic>
 
   /* ---------- bars ---------- */
   const material = useMemo(() => createGlowMaterial(), []);
+  const boxMaterial = useMemo(() => createGlowMaterial({ bevel: true }), []);
   const bars = useMemo(() => {
-    const g = new RoundedBoxGeometry(1, 1, 1, 3, 0.08);
-    g.translate(0, 0.5, 0);
+    const g = bevelBox(1, 1, 1, 4, [0, 0.5, 0]);
     g.setAttribute("aGlow", new InstancedBufferAttribute(new Float32Array(n), 1));
-    const m = new InstancedMesh(g, material, n);
+    const m = new InstancedMesh(g, boxMaterial, n);
     m.instanceColor = new InstancedBufferAttribute(new Float32Array(n * 3), 3);
     m.frustumCulled = false;
     return m;
-  }, [n, material]);
+  }, [n, boxMaterial]);
 
   /* ---------- heap tree view ---------- */
   const depthCount = Math.floor(Math.log2(Math.max(1, n))) + 1;
@@ -124,6 +123,7 @@ export function ArrayStage({ trace }: { trace: Trace<ArraySnapshot, ArrayStatic>
     const { obj, c, acc, facc } = tmp;
     acc.reset();
     facc.reset();
+    let maxLevel = 0;
     const glowAttr = bars.geometry.getAttribute("aGlow") as InstancedBufferAttribute;
 
     for (let id = 0; id < n; id++) {
@@ -135,6 +135,7 @@ export function ArrayStage({ trace }: { trace: Trace<ArraySnapshot, ArrayStatic>
       const xb = slotX(ib.slot);
       const x = lerp(xa, xb, f);
       const lvl = lerp(ia.level, ib.level, f);
+      if (lvl > maxLevel) maxLevel = lvl;
       const arc =
         xa !== xb ? Math.sin(f * Math.PI) * Math.min(3, 0.9 + Math.abs(xb - xa) * 0.22) : 0;
       const y = -lvl * LEVEL_GAP + lerp(sa.lift, sb.lift, f) + arc * 0.3;
@@ -145,7 +146,7 @@ export function ArrayStage({ trace }: { trace: Trace<ArraySnapshot, ArrayStatic>
       obj.scale.set(WIDTH * sc, h, WIDTH * sc);
       obj.updateMatrix();
       bars.setMatrixAt(id, obj.matrix);
-      c.copy(stateColor(ia.state)).lerp(stateColor(ib.state), f);
+      c.copy(stateColor(ia.state, theme)).lerp(stateColor(ib.state, theme), f);
       bars.setColorAt(id, c);
       glowAttr.setX(id, lerp(sa.glow, sb.glow, f));
       acc.add(x, y, z, 0.6);
@@ -181,7 +182,7 @@ export function ArrayStage({ trace }: { trace: Trace<ArraySnapshot, ArrayStatic>
         obj.scale.setScalar(Math.max(0.0001, s));
         obj.updateMatrix();
         nodes.setMatrixAt(id, obj.matrix);
-        c.copy(stateColor(ia.state)).lerp(stateColor(ib.state), f);
+        c.copy(stateColor(ia.state, theme)).lerp(stateColor(ib.state, theme), f);
         nodes.setColorAt(id, c);
         nodeGlow.setX(id, lerp(STATE_STYLE[ia.state].glow, STATE_STYLE[ib.state].glow, f));
         if (vis > 0) acc.add(x, y, 0, 0.8);
@@ -237,6 +238,8 @@ export function ArrayStage({ trace }: { trace: Trace<ArraySnapshot, ArrayStatic>
     else facc.writeTo(frame.focus);
     frame.focus.getCenter(frame.focusPoint);
     frame.elevation = 0.26;
+    // Bars stand on the lowest recursion level; markers hang below it.
+    frame.floorY = -maxLevel * LEVEL_GAP - 0.06;
     frame.ready = true;
   });
 
@@ -290,12 +293,12 @@ export function ArrayStage({ trace }: { trace: Trace<ArraySnapshot, ArrayStatic>
         >
           <mesh position={[0, 0.1, 0]} rotation={[0, 0, 0]}>
             <coneGeometry args={[0.16, 0.32, 3]} />
-            <meshBasicMaterial color={markerColor(label, trace)} toneMapped={false} />
+            <meshBasicMaterial color={markerColor(label, trace, theme)} toneMapped={false} />
           </mesh>
           <Text
             font={FONT}
             fontSize={0.36}
-            color={markerColor(label, trace)}
+            color={markerColor(label, trace, theme)}
             anchorX="center"
             anchorY="top"
             position={[0, -0.12, 0]}
@@ -314,10 +317,14 @@ function levelAt(s: ArraySnapshot, slot: number): number {
   return lvl;
 }
 
-function markerColor(label: string, trace: Trace<ArraySnapshot, ArrayStatic>): string {
+function markerColor(
+  label: string,
+  trace: Trace<ArraySnapshot, ArrayStatic>,
+  theme: ThemeName,
+): string {
   for (const s of trace.steps) {
     const m = s.state.markers.find((x) => x.label === label);
-    if (m) return STATE_STYLE[m.state as VisualState].color;
+    if (m) return stateHex(m.state as VisualState, theme);
   }
   return "#ffffff";
 }
