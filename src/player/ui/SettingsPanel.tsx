@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { clampChoices, isVisible, type SettingDef, type SettingValues } from "../../engine/module";
 import { t as s } from "../../i18n/en";
 import { type CameraMode, type Quality, usePlayer, usePlayerStore } from "../store";
@@ -159,31 +159,35 @@ function TextField({
   value: string;
   onChange(v: string): void;
 }) {
-  const [draft, setDraft] = useState(value);
+  // Uncontrolled on purpose: the DOM owns what the user is typing. A controlled input can be
+  // reset to its last rendered value between a keystroke and Enter while the page is busy
+  // (the 3D scene is loading), so Enter would commit the old text.
+  const input = useRef<HTMLInputElement>(null);
   // Sync only when the committed value really changes (e.g. a new seed), never on mount:
   // a late mount effect would overwrite what the user has already typed.
   const committed = useRef(value);
   useEffect(() => {
     if (committed.current === value) return;
     committed.current = value;
-    setDraft(value);
+    if (input.current) input.current.value = value;
   }, [value]);
+  const commit = () => onChange(input.current?.value ?? value);
   return (
     <div className="field">
       <label htmlFor={id}>{def.label}</label>
       <div className="row">
         <input
+          ref={input}
           id={id}
           type="text"
-          value={draft}
+          defaultValue={value}
           placeholder={def.placeholder}
-          onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter") onChange(draft);
+            if (e.key === "Enter") commit();
           }}
-          onBlur={() => onChange(draft)}
+          onBlur={commit}
         />
-        <button type="button" onClick={() => onChange(draft)}>
+        <button type="button" onClick={commit}>
           {s.settings.apply}
         </button>
       </div>
