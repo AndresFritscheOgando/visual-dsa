@@ -1,6 +1,6 @@
 # visual-dsa — Stage look: satin elements on a studio cove
 
-Status: approved (grilling session, 2026-11-28) · built, awaiting stills review
+Status: approved (grilling session, 2026-11-28) · built · stills and palette approved by the user (2026-11-28) · clips re-recorded (2026-11-28)
 Builds on [visual-dsa-v1.md](./visual-dsa-v1.md) §2.6 (visual language) and §4.1
 (graphics contract). Where this spec and v1 disagree about how a stage looks, this spec
 wins. Stages added by [visual-dsa-v1.1.md](./visual-dsa-v1.1.md) inherit it.
@@ -82,11 +82,11 @@ Terms follow [GLOSSARY.md](../../GLOSSARY.md).
 - [x] The cove replaces the grid in both themes. The light theme shows no grey cast,
       and the dark theme is deep navy rather than black.
 - [x] Contact shadows appear on medium and high quality and are absent on low.
-- [ ] Family tints are applied to the cove and rim light, and the user has approved
+- [x] Family tints are applied to the cove and rim light, and the user has approved
       the 10-hue palette.
 - [x] The caption fade matches the backdrop.
-- [ ] **Review stills:** fixed-seed captures of the 8 stages (array, grid, graph, tree,
+- [x] **Review stills:** fixed-seed captures of the 8 stages (array, grid, graph, tree,
       table, string, linked, bucket; `scripts/stage-stills.mjs`) × 2 themes × `low` and `high` quality, side by side with the current look. The
       user has approved them.
-- [ ] Only after that approval: the catalog clips and posters in `public/thumbs/` are
+- [x] Only after that approval: the catalog clips and posters in `public/thumbs/` are
       re-recorded.
